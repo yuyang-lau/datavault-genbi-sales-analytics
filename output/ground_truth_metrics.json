@@ -1,0 +1,1489 @@
+{
+  "metadata": {
+    "seed": 42,
+    "faker_installed": true,
+    "as_of_batch_1": "2025-12-31",
+    "as_of_batch_2": "2026-01-31",
+    "currency": "MYR",
+    "definitions": {
+      "confirmed_sales": "Won events: Salesforce StageName='Closed Won'; Odoo sale_order.state in ('sale','done').",
+      "open_pipeline_net": "Net value of events not yet won or lost (Salesforce open stages; Odoo active crm_lead not in Won stage).",
+      "win_rate": "won / (won + lost)",
+      "monthly": "Confirmed net revenue by close month (Salesforce CloseDate; Odoo date_order = confirmation date).",
+      "top5": "Ranked by confirmed net revenue; ties broken by master key.",
+      "views": "master_truth = all events deduplicated across systems; expected_from_master_for_system = master truth restricted to events the system holds; as_delivered = recomputed from that system's files; variance = as_delivered - expected."
+    },
+    "batch_2_semantics": "batch_2 files are deltas (new + changed rows) plus exact duplicate rows; batch_2_cumulative figures apply batch_2 to batch_1 and de-duplicate by id.",
+    "batch_2_changes": {
+      "status_updates": [
+        {
+          "event": "E0218",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0438",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0698",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0582",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0709",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0768",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0455",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0482",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0449",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0711",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0322",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0032",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0627",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0473",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0403",
+          "presence": "both",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0374",
+          "presence": "both",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0108",
+          "presence": "both",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0481",
+          "presence": "both",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0166",
+          "presence": "both",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0454",
+          "presence": "both",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0699",
+          "presence": "both",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0501",
+          "presence": "sf",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0352",
+          "presence": "sf",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0560",
+          "presence": "sf",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0705",
+          "presence": "sf",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0600",
+          "presence": "sf",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0366",
+          "presence": "sf",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0313",
+          "presence": "sf",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0736",
+          "presence": "sf",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0362",
+          "presence": "sf",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0170",
+          "presence": "odoo",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0247",
+          "presence": "odoo",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0791",
+          "presence": "odoo",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0645",
+          "presence": "odoo",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Won",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "sale"
+        },
+        {
+          "event": "E0694",
+          "presence": "odoo",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "draft",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0744",
+          "presence": "odoo",
+          "sf_from": "Proposal/Price Quote",
+          "sf_to": "Closed Lost",
+          "odoo_order_from": "sent",
+          "odoo_order_to": "cancel"
+        },
+        {
+          "event": "E0341",
+          "presence": "odoo",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0677",
+          "presence": "odoo",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        },
+        {
+          "event": "E0675",
+          "presence": "odoo",
+          "sf_from": "Prospecting",
+          "sf_to": "Qualification",
+          "odoo_order_from": null,
+          "odoo_order_to": null
+        }
+      ],
+      "customer_changes": {
+        "C142": {
+          "group": "both",
+          "attribute": "name"
+        },
+        "C058": {
+          "group": "both",
+          "attribute": "name"
+        },
+        "C046": {
+          "group": "both",
+          "attribute": "country"
+        },
+        "C031": {
+          "group": "both",
+          "attribute": "country"
+        },
+        "C030": {
+          "group": "both",
+          "attribute": "country"
+        },
+        "C069": {
+          "group": "both",
+          "attribute": "country"
+        },
+        "C016": {
+          "group": "both",
+          "attribute": "country"
+        },
+        "C001": {
+          "group": "both",
+          "attribute": "name"
+        },
+        "C012": {
+          "group": "both",
+          "attribute": "name"
+        },
+        "C104": {
+          "group": "both",
+          "attribute": "country"
+        },
+        "C042": {
+          "group": "sf",
+          "attribute": "name"
+        },
+        "C006": {
+          "group": "sf",
+          "attribute": "name"
+        },
+        "C019": {
+          "group": "sf",
+          "attribute": "country"
+        },
+        "C072": {
+          "group": "sf",
+          "attribute": "country"
+        },
+        "C144": {
+          "group": "sf",
+          "attribute": "country"
+        },
+        "C077": {
+          "group": "odoo",
+          "attribute": "country"
+        },
+        "C076": {
+          "group": "odoo",
+          "attribute": "name"
+        },
+        "C147": {
+          "group": "odoo",
+          "attribute": "country"
+        },
+        "C137": {
+          "group": "odoo",
+          "attribute": "name"
+        },
+        "C125": {
+          "group": "odoo",
+          "attribute": "name"
+        }
+      },
+      "duplicate_rows": {
+        "salesforce": {
+          "table": "opportunity",
+          "ids": [
+            "006R6HBVQE08QTsI5M",
+            "006oiauaxJy7PN7AQM",
+            "0068cGSIVnMf9Q2APJ",
+            "006UPNYvLO99OaZY1U",
+            "006vR0QfPnaOu5BQKS",
+            "006blsMODgpNsA1AOK",
+            "006DKeaypAch8oLYQQ",
+            "006VqJTIFyb1nONIPY",
+            "006pJOzpnzRnMdZQBV",
+            "006CdbSKTXlWPlkI4G"
+          ],
+          "resent_from_batch_1": [
+            "006R6HBVQE08QTsI5M",
+            "006oiauaxJy7PN7AQM",
+            "0068cGSIVnMf9Q2APJ",
+            "006UPNYvLO99OaZY1U",
+            "006vR0QfPnaOu5BQKS"
+          ],
+          "repeated_within_batch_2": [
+            "006blsMODgpNsA1AOK",
+            "006DKeaypAch8oLYQQ",
+            "006VqJTIFyb1nONIPY",
+            "006pJOzpnzRnMdZQBV",
+            "006CdbSKTXlWPlkI4G"
+          ]
+        },
+        "odoo": {
+          "table": "sale_order",
+          "ids": [
+            "18",
+            "79",
+            "287",
+            "327",
+            "390",
+            "332",
+            "437",
+            "431",
+            "434",
+            "444"
+          ],
+          "resent_from_batch_1": [
+            "18",
+            "79",
+            "287",
+            "327",
+            "390"
+          ],
+          "repeated_within_batch_2": [
+            "332",
+            "437",
+            "431",
+            "434",
+            "444"
+          ]
+        }
+      }
+    }
+  },
+  "batch_1": {
+    "overlap": {
+      "customers": {
+        "both": 105,
+        "salesforce_only": 23,
+        "odoo_only": 22
+      },
+      "products": {
+        "both": 28,
+        "salesforce_only": 6,
+        "odoo_only": 6
+      },
+      "salespersons": {
+        "both": 15
+      },
+      "events": {
+        "both": 560,
+        "salesforce_only": 120,
+        "odoo_only": 120
+      }
+    },
+    "master_truth": {
+      "event_count": 800,
+      "events_by_stage": {
+        "Prospecting": 130,
+        "Qualification": 95,
+        "Proposal/Price Quote": 159,
+        "Closed Won": 218,
+        "Closed Lost": 198
+      },
+      "confirmed_sales_net": 4230030.99,
+      "confirmed_sales_gross": 4460599.47,
+      "open_pipeline_net": 7785695.93,
+      "win_rate": 0.524,
+      "top5_customers": [
+        {
+          "master_key": "C026",
+          "name": "Clark Technologies Sdn. Bhd.",
+          "confirmed_net": 158137.31
+        },
+        {
+          "master_key": "C045",
+          "name": "Williams Resources Sdn. Bhd.",
+          "confirmed_net": 153236.59
+        },
+        {
+          "master_key": "C138",
+          "name": "Powell Holdings Sdn. Bhd.",
+          "confirmed_net": 136087.56
+        },
+        {
+          "master_key": "C062",
+          "name": "Graham Technologies Sdn. Bhd.",
+          "confirmed_net": 126168.73
+        },
+        {
+          "master_key": "C036",
+          "name": "Hoffman Ventures Sdn. Bhd.",
+          "confirmed_net": 125895.02
+        }
+      ],
+      "top5_products": [
+        {
+          "master_key": "P37",
+          "sku": "SKU-1037",
+          "confirmed_net": 499841.88
+        },
+        {
+          "master_key": "P40",
+          "sku": "SKU-1040",
+          "confirmed_net": 458171.25
+        },
+        {
+          "master_key": "P07",
+          "sku": "SKU-1007",
+          "confirmed_net": 432563.3
+        },
+        {
+          "master_key": "P29",
+          "sku": "SKU-1029",
+          "confirmed_net": 412409.97
+        },
+        {
+          "master_key": "P30",
+          "sku": "SKU-1030",
+          "confirmed_net": 376875.69
+        }
+      ],
+      "monthly_confirmed_net": {
+        "2025-01": 15219.88,
+        "2025-02": 107467.19,
+        "2025-03": 399797.35,
+        "2025-04": 351528.97,
+        "2025-05": 432666.85,
+        "2025-06": 345363.47,
+        "2025-07": 319851.08,
+        "2025-08": 364125.97,
+        "2025-09": 244941.46,
+        "2025-10": 387003.63,
+        "2025-11": 318535.34,
+        "2025-12": 943529.8
+      }
+    },
+    "salesforce": {
+      "expected_from_master_for_system": {
+        "event_count": 680,
+        "events_by_stage": {
+          "Prospecting": 112,
+          "Qualification": 78,
+          "Proposal/Price Quote": 138,
+          "Closed Won": 187,
+          "Closed Lost": 165
+        },
+        "confirmed_sales_net": 3735921.63,
+        "confirmed_sales_gross": 3942371.74,
+        "open_pipeline_net": 6548579.46,
+        "win_rate": 0.5312,
+        "top5_customers": [
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 150672.31
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.56
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 126168.73
+          },
+          {
+            "master_key": "C036",
+            "name": "Hoffman Ventures Sdn. Bhd.",
+            "confirmed_net": 125895.02
+          },
+          {
+            "master_key": "C126",
+            "name": "Duncan Solutions Sdn. Bhd.",
+            "confirmed_net": 117398.37
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 499841.88
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 421517.55
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 373132.83
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 361555.54
+          },
+          {
+            "master_key": "P07",
+            "sku": "SKU-1007",
+            "confirmed_net": 329683.38
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 67524.77,
+          "2025-03": 350534.25,
+          "2025-04": 273024.62,
+          "2025-05": 398760.34,
+          "2025-06": 277460.19,
+          "2025-07": 286905.64,
+          "2025-08": 358340.8,
+          "2025-09": 241716.99,
+          "2025-10": 375361.59,
+          "2025-11": 318535.34,
+          "2025-12": 772537.22
+        }
+      },
+      "as_delivered": {
+        "record_counts": {
+          "account": 128,
+          "user": 15,
+          "product2": 34,
+          "opportunity": 680,
+          "opportunity_line_item": 1511
+        },
+        "event_count": 680,
+        "events_by_stage": {
+          "Prospecting": 112,
+          "Qualification": 78,
+          "Proposal/Price Quote": 138,
+          "Closed Won": 187,
+          "Closed Lost": 165
+        },
+        "confirmed_sales_net": 3729270.54,
+        "confirmed_sales_gross": null,
+        "open_pipeline_net": 6545731.05,
+        "win_rate": 0.5312,
+        "top5_customers": [
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 150672.31
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.56
+          },
+          {
+            "master_key": "C036",
+            "name": "Hoffman Ventures Sdn. Bhd.",
+            "confirmed_net": 125895.02
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 118503.09
+          },
+          {
+            "master_key": "C126",
+            "name": "Duncan Solutions Sdn. Bhd.",
+            "confirmed_net": 117398.37
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 499841.88
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 421517.55
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 373132.83
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 361555.54
+          },
+          {
+            "master_key": "P07",
+            "sku": "SKU-1007",
+            "confirmed_net": 329683.38
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 67524.77,
+          "2025-03": 350534.25,
+          "2025-04": 273024.62,
+          "2025-05": 398760.34,
+          "2025-06": 269794.55,
+          "2025-07": 286905.64,
+          "2025-08": 357550.37,
+          "2025-09": 243007.06,
+          "2025-10": 375361.59,
+          "2025-11": 319050.25,
+          "2025-12": 772537.22
+        },
+        "note": "Salesforce Amount is net of tax; gross revenue is not available in this export."
+      },
+      "variance": {
+        "event_count": 0,
+        "confirmed_sales_net": -6651.09,
+        "open_pipeline_net": -2848.41,
+        "win_rate": 0.0,
+        "monthly_confirmed_net": {
+          "2025-01": 0.0,
+          "2025-02": 0.0,
+          "2025-03": 0.0,
+          "2025-04": 0.0,
+          "2025-05": 0.0,
+          "2025-06": -7665.64,
+          "2025-07": 0.0,
+          "2025-08": -790.43,
+          "2025-09": 1290.07,
+          "2025-10": 0.0,
+          "2025-11": 514.91,
+          "2025-12": 0.0
+        }
+      }
+    },
+    "odoo": {
+      "expected_from_master_for_system": {
+        "event_count": 680,
+        "events_by_stage": {
+          "Prospecting": 108,
+          "Qualification": 81,
+          "Proposal/Price Quote": 135,
+          "Closed Won": 190,
+          "Closed Lost": 166
+        },
+        "confirmed_sales_net": 3706362.37,
+        "confirmed_sales_gross": 3905787.86,
+        "open_pipeline_net": 6547118.62,
+        "win_rate": 0.5337,
+        "top5_customers": [
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 153236.59
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.56
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 125202.73
+          },
+          {
+            "master_key": "C026",
+            "name": "Clark Technologies Sdn. Bhd.",
+            "confirmed_net": 117811.1
+          },
+          {
+            "master_key": "C126",
+            "name": "Duncan Solutions Sdn. Bhd.",
+            "confirmed_net": 117398.37
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 435672.99
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 414186.81
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 401187.93
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 376875.69
+          },
+          {
+            "master_key": "P07",
+            "sku": "SKU-1007",
+            "confirmed_net": 301625.22
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 107467.19,
+          "2025-03": 351534.47,
+          "2025-04": 346595.89,
+          "2025-05": 353141.32,
+          "2025-06": 293939.67,
+          "2025-07": 275542.11,
+          "2025-08": 330346.06,
+          "2025-09": 184167.27,
+          "2025-10": 354714.94,
+          "2025-11": 284612.73,
+          "2025-12": 809080.84
+        }
+      },
+      "as_delivered": {
+        "record_counts": {
+          "res_partner": 127,
+          "res_users": 15,
+          "product_product": 34,
+          "crm_stage": 4,
+          "crm_lead": 680,
+          "sale_order": 425,
+          "sale_order_line": 932
+        },
+        "event_count": 680,
+        "events_by_stage": {
+          "Prospecting": 108,
+          "Qualification": 81,
+          "Proposal/Price Quote": 135,
+          "Closed Won": 190,
+          "Closed Lost": 166
+        },
+        "confirmed_sales_net": 3708585.83,
+        "confirmed_sales_gross": 3908106.45,
+        "open_pipeline_net": 6547118.62,
+        "open_quotation_value_net": 2798370.66,
+        "win_rate": 0.5337,
+        "top5_customers": [
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 153236.61
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.46
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 125202.57
+          },
+          {
+            "master_key": "C026",
+            "name": "Clark Technologies Sdn. Bhd.",
+            "confirmed_net": 117811.1
+          },
+          {
+            "master_key": "C126",
+            "name": "Duncan Solutions Sdn. Bhd.",
+            "confirmed_net": 117398.44
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 435672.77
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 414186.67
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 401187.89
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 376875.57
+          },
+          {
+            "master_key": "P07",
+            "sku": "SKU-1007",
+            "confirmed_net": 301625.17
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 107467.23,
+          "2025-03": 350315.95,
+          "2025-04": 346595.97,
+          "2025-05": 353141.26,
+          "2025-06": 294603.81,
+          "2025-07": 275542.14,
+          "2025-08": 330346.01,
+          "2025-09": 184444.51,
+          "2025-10": 354792.83,
+          "2025-11": 284612.61,
+          "2025-12": 811503.63
+        },
+        "note": "Odoo amounts follow each order's pricing convention; net revenue can differ from master truth by cent-level rounding on tax-inclusive orders plus injected header mismatches."
+      },
+      "variance": {
+        "event_count": 0,
+        "confirmed_sales_net": 2223.46,
+        "open_pipeline_net": 0.0,
+        "win_rate": 0.0,
+        "monthly_confirmed_net": {
+          "2025-01": 0.0,
+          "2025-02": 0.04,
+          "2025-03": -1218.52,
+          "2025-04": 0.08,
+          "2025-05": -0.06,
+          "2025-06": 664.14,
+          "2025-07": 0.03,
+          "2025-08": -0.05,
+          "2025-09": 277.24,
+          "2025-10": 77.89,
+          "2025-11": -0.12,
+          "2025-12": 2422.79
+        }
+      }
+    }
+  },
+  "batch_2_cumulative": {
+    "overlap": {
+      "customers": {
+        "both": 105,
+        "salesforce_only": 23,
+        "odoo_only": 22
+      },
+      "products": {
+        "both": 28,
+        "salesforce_only": 6,
+        "odoo_only": 6
+      },
+      "salespersons": {
+        "both": 15
+      },
+      "events": {
+        "both": 595,
+        "salesforce_only": 135,
+        "odoo_only": 135
+      }
+    },
+    "master_truth": {
+      "event_count": 865,
+      "events_by_stage": {
+        "Prospecting": 132,
+        "Qualification": 123,
+        "Proposal/Price Quote": 152,
+        "Closed Won": 244,
+        "Closed Lost": 214
+      },
+      "confirmed_sales_net": 4845867.28,
+      "confirmed_sales_gross": 5111522.08,
+      "open_pipeline_net": 8016794.15,
+      "win_rate": 0.5328,
+      "top5_customers": [
+        {
+          "master_key": "C061",
+          "name": "Rodriguez Industries Sdn. Bhd.",
+          "confirmed_net": 175781.8
+        },
+        {
+          "master_key": "C026",
+          "name": "Clark Technologies Sdn. Bhd.",
+          "confirmed_net": 158137.31
+        },
+        {
+          "master_key": "C045",
+          "name": "Williams Resources Sdn. Bhd.",
+          "confirmed_net": 153236.59
+        },
+        {
+          "master_key": "C138",
+          "name": "Powell Holdings Sdn. Bhd.",
+          "confirmed_net": 136087.56
+        },
+        {
+          "master_key": "C119",
+          "name": "Heath Systems Berhad",
+          "confirmed_net": 127342.53
+        }
+      ],
+      "top5_products": [
+        {
+          "master_key": "P37",
+          "sku": "SKU-1037",
+          "confirmed_net": 594406.56
+        },
+        {
+          "master_key": "P40",
+          "sku": "SKU-1040",
+          "confirmed_net": 568132.35
+        },
+        {
+          "master_key": "P29",
+          "sku": "SKU-1029",
+          "confirmed_net": 482547.72
+        },
+        {
+          "master_key": "P07",
+          "sku": "SKU-1007",
+          "confirmed_net": 448930.56
+        },
+        {
+          "master_key": "P16",
+          "sku": "SKU-1016",
+          "confirmed_net": 377659.2
+        }
+      ],
+      "monthly_confirmed_net": {
+        "2025-01": 15219.88,
+        "2025-02": 107467.19,
+        "2025-03": 399797.35,
+        "2025-04": 351528.97,
+        "2025-05": 432666.85,
+        "2025-06": 345363.47,
+        "2025-07": 319851.08,
+        "2025-08": 364125.97,
+        "2025-09": 244941.46,
+        "2025-10": 387003.63,
+        "2025-11": 318535.34,
+        "2025-12": 943529.8,
+        "2026-01": 615836.29
+      }
+    },
+    "salesforce": {
+      "expected_from_master_for_system": {
+        "event_count": 730,
+        "events_by_stage": {
+          "Prospecting": 114,
+          "Qualification": 99,
+          "Proposal/Price Quote": 131,
+          "Closed Won": 208,
+          "Closed Lost": 178
+        },
+        "confirmed_sales_net": 4257787.57,
+        "confirmed_sales_gross": 4494895.78,
+        "open_pipeline_net": 6619566.13,
+        "win_rate": 0.5389,
+        "top5_customers": [
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 150672.31
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.56
+          },
+          {
+            "master_key": "C119",
+            "name": "Heath Systems Berhad",
+            "confirmed_net": 127342.53
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 126168.73
+          },
+          {
+            "master_key": "C036",
+            "name": "Hoffman Ventures Sdn. Bhd.",
+            "confirmed_net": 125895.02
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 594406.56
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 531478.65
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 401187.93
+          },
+          {
+            "master_key": "P16",
+            "sku": "SKU-1016",
+            "confirmed_net": 367720.8
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 361555.54
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 67524.77,
+          "2025-03": 350534.25,
+          "2025-04": 273024.62,
+          "2025-05": 398760.34,
+          "2025-06": 277460.19,
+          "2025-07": 286905.64,
+          "2025-08": 358340.8,
+          "2025-09": 241716.99,
+          "2025-10": 375361.59,
+          "2025-11": 318535.34,
+          "2025-12": 772537.22,
+          "2026-01": 521865.94
+        }
+      },
+      "as_delivered": {
+        "record_counts": {
+          "account": 128,
+          "user": 15,
+          "product2": 34,
+          "opportunity": 730,
+          "opportunity_line_item": 1613
+        },
+        "event_count": 730,
+        "events_by_stage": {
+          "Prospecting": 114,
+          "Qualification": 99,
+          "Proposal/Price Quote": 131,
+          "Closed Won": 208,
+          "Closed Lost": 178
+        },
+        "confirmed_sales_net": 4251136.48,
+        "confirmed_sales_gross": null,
+        "open_pipeline_net": 6614441.06,
+        "win_rate": 0.5389,
+        "top5_customers": [
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 150672.31
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.56
+          },
+          {
+            "master_key": "C119",
+            "name": "Heath Systems Berhad",
+            "confirmed_net": 127342.53
+          },
+          {
+            "master_key": "C036",
+            "name": "Hoffman Ventures Sdn. Bhd.",
+            "confirmed_net": 125895.02
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 118503.09
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 594406.56
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 531478.65
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 401187.93
+          },
+          {
+            "master_key": "P16",
+            "sku": "SKU-1016",
+            "confirmed_net": 367720.8
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 361555.54
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 67524.77,
+          "2025-03": 350534.25,
+          "2025-04": 273024.62,
+          "2025-05": 398760.34,
+          "2025-06": 269794.55,
+          "2025-07": 286905.64,
+          "2025-08": 357550.37,
+          "2025-09": 243007.06,
+          "2025-10": 375361.59,
+          "2025-11": 319050.25,
+          "2025-12": 772537.22,
+          "2026-01": 521865.94
+        },
+        "note": "Salesforce Amount is net of tax; gross revenue is not available in this export."
+      },
+      "variance": {
+        "event_count": 0,
+        "confirmed_sales_net": -6651.09,
+        "open_pipeline_net": -5125.07,
+        "win_rate": 0.0,
+        "monthly_confirmed_net": {
+          "2025-01": 0.0,
+          "2025-02": 0.0,
+          "2025-03": 0.0,
+          "2025-04": 0.0,
+          "2025-05": 0.0,
+          "2025-06": -7665.64,
+          "2025-07": 0.0,
+          "2025-08": -790.43,
+          "2025-09": 1290.07,
+          "2025-10": 0.0,
+          "2025-11": 514.91,
+          "2025-12": 0.0,
+          "2026-01": 0.0
+        }
+      },
+      "rows_in_batch_2_file": {
+        "account": 15,
+        "user": 0,
+        "product2": 0,
+        "opportunity": 90,
+        "opportunity_line_item": 102
+      }
+    },
+    "odoo": {
+      "expected_from_master_for_system": {
+        "event_count": 730,
+        "events_by_stage": {
+          "Prospecting": 110,
+          "Qualification": 104,
+          "Proposal/Price Quote": 127,
+          "Closed Won": 212,
+          "Closed Lost": 177
+        },
+        "confirmed_sales_net": 4158043.32,
+        "confirmed_sales_gross": 4381772.13,
+        "open_pipeline_net": 6872021.03,
+        "win_rate": 0.545,
+        "top5_customers": [
+          {
+            "master_key": "C061",
+            "name": "Rodriguez Industries Sdn. Bhd.",
+            "confirmed_net": 175781.8
+          },
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 153236.59
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.56
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 125202.73
+          },
+          {
+            "master_key": "C026",
+            "name": "Clark Technologies Sdn. Bhd.",
+            "confirmed_net": 117811.1
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 486332.64
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 471325.68
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 461836.62
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 376875.69
+          },
+          {
+            "master_key": "P16",
+            "sku": "SKU-1016",
+            "confirmed_net": 322998.0
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 107467.19,
+          "2025-03": 351534.47,
+          "2025-04": 346595.89,
+          "2025-05": 353141.32,
+          "2025-06": 293939.67,
+          "2025-07": 275542.11,
+          "2025-08": 330346.06,
+          "2025-09": 184167.27,
+          "2025-10": 354714.94,
+          "2025-11": 284612.73,
+          "2025-12": 809080.84,
+          "2026-01": 451680.95
+        }
+      },
+      "as_delivered": {
+        "record_counts": {
+          "res_partner": 127,
+          "res_users": 15,
+          "product_product": 34,
+          "crm_stage": 4,
+          "crm_lead": 730,
+          "sale_order": 449,
+          "sale_order_line": 984
+        },
+        "event_count": 730,
+        "events_by_stage": {
+          "Prospecting": 110,
+          "Qualification": 104,
+          "Proposal/Price Quote": 127,
+          "Closed Won": 212,
+          "Closed Lost": 177
+        },
+        "confirmed_sales_net": 4160266.66,
+        "confirmed_sales_gross": 4384090.6,
+        "open_pipeline_net": 6872021.03,
+        "open_quotation_value_net": 2718503.33,
+        "win_rate": 0.545,
+        "top5_customers": [
+          {
+            "master_key": "C061",
+            "name": "Rodriguez Industries Sdn. Bhd.",
+            "confirmed_net": 175781.76
+          },
+          {
+            "master_key": "C045",
+            "name": "Williams Resources Sdn. Bhd.",
+            "confirmed_net": 153236.61
+          },
+          {
+            "master_key": "C138",
+            "name": "Powell Holdings Sdn. Bhd.",
+            "confirmed_net": 136087.46
+          },
+          {
+            "master_key": "C062",
+            "name": "Graham Technologies Sdn. Bhd.",
+            "confirmed_net": 125202.57
+          },
+          {
+            "master_key": "C026",
+            "name": "Clark Technologies Sdn. Bhd.",
+            "confirmed_net": 117811.1
+          }
+        ],
+        "top5_products": [
+          {
+            "master_key": "P37",
+            "sku": "SKU-1037",
+            "confirmed_net": 486332.38
+          },
+          {
+            "master_key": "P29",
+            "sku": "SKU-1029",
+            "confirmed_net": 471325.63
+          },
+          {
+            "master_key": "P40",
+            "sku": "SKU-1040",
+            "confirmed_net": 461836.48
+          },
+          {
+            "master_key": "P30",
+            "sku": "SKU-1030",
+            "confirmed_net": 376875.57
+          },
+          {
+            "master_key": "P16",
+            "sku": "SKU-1016",
+            "confirmed_net": 322997.69
+          }
+        ],
+        "monthly_confirmed_net": {
+          "2025-01": 15219.88,
+          "2025-02": 107467.23,
+          "2025-03": 350315.95,
+          "2025-04": 346595.97,
+          "2025-05": 353141.26,
+          "2025-06": 294603.81,
+          "2025-07": 275542.14,
+          "2025-08": 330346.01,
+          "2025-09": 184444.51,
+          "2025-10": 354792.83,
+          "2025-11": 284612.61,
+          "2025-12": 811503.63,
+          "2026-01": 451680.83
+        },
+        "note": "Odoo amounts follow each order's pricing convention; net revenue can differ from master truth by cent-level rounding on tax-inclusive orders plus injected header mismatches."
+      },
+      "variance": {
+        "event_count": 0,
+        "confirmed_sales_net": 2223.34,
+        "open_pipeline_net": 0.0,
+        "win_rate": 0.0,
+        "monthly_confirmed_net": {
+          "2025-01": 0.0,
+          "2025-02": 0.04,
+          "2025-03": -1218.52,
+          "2025-04": 0.08,
+          "2025-05": -0.06,
+          "2025-06": 664.14,
+          "2025-07": 0.03,
+          "2025-08": -0.05,
+          "2025-09": 277.24,
+          "2025-10": 77.89,
+          "2025-11": -0.12,
+          "2025-12": 2422.79,
+          "2026-01": -0.12
+        }
+      },
+      "rows_in_batch_2_file": {
+        "res_partner": 15,
+        "res_users": 0,
+        "product_product": 0,
+        "crm_stage": 0,
+        "crm_lead": 80,
+        "sale_order": 55,
+        "sale_order_line": 52
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+system,table,record_id,master_key,column,issue_type,detail
+salesforce,account,001EQu3l9YUqI4wYQF,C100,Industry,NULL_OPTIONAL_FIELD,Industry set to null
+salesforce,account,001LKxaX13OVZ0pYEH,C103,Industry,NULL_OPTIONAL_FIELD,Industry set to null
+salesforce,product2,01thlXxwH9JgacHAJR,P19,Family,NULL_OPTIONAL_FIELD,Family set to null
+salesforce,opportunity,006RsBSdKosUOwNILW,E0081,Amount,AMOUNT_MISMATCH,Amount 11315.33 vs sum of line items 10137.96
+salesforce,opportunity,0060at86Jefmo0gAIA,E0176,Amount,AMOUNT_MISMATCH,Amount 32760.73 vs sum of line items 34272.00
+salesforce,opportunity,006tIvgTcgNlnWcQEJ,E0185,Amount,AMOUNT_MISMATCH,Amount 5098.80 vs sum of line items 5360.82
+salesforce,opportunity,006dxEqWXJGr04PA3R,E0189,Amount,AMOUNT_MISMATCH,Amount 23230.91 vs sum of line items 24021.34
+salesforce,opportunity,006R6HBVQE08QTsI5M,E0262,Amount,AMOUNT_MISMATCH,Amount 42464.14 vs sum of line items 39791.08
+salesforce,opportunity,006tu0w0WST0oUsAYJ,E0370,Amount,AMOUNT_MISMATCH,Amount 1634.75 vs sum of line items 1483.52
+salesforce,opportunity,006K1KCuZEqR88iI1C,E0453,Amount,AMOUNT_MISMATCH,Amount 13246.17 vs sum of line items 14955.89
+salesforce,opportunity,006N0jfXvVOF2E0IUL,E0508,Amount,AMOUNT_MISMATCH,Amount 22316.24 vs sum of line items 21026.17
+salesforce,opportunity,006pxpwblnjjwOTAAY,E0516,Amount,AMOUNT_MISMATCH,Amount 51688.01 vs sum of line items 59353.65
+salesforce,opportunity,0068cGSIVnMf9Q2APJ,E0540,Amount,AMOUNT_MISMATCH,Amount 307.24 vs sum of line items 347.94
+salesforce,opportunity,006ikREUEF7wCVPA52,E0606,Amount,AMOUNT_MISMATCH,Amount 1755.98 vs sum of line items 1637.50
+salesforce,opportunity,00629PCBbmDfY5lAHF,E0609,Amount,AMOUNT_MISMATCH,Amount 26148.80 vs sum of line items 27705.66
+salesforce,opportunity,006IUvBOfVK3bZoYWJ,E0651,Amount,AMOUNT_MISMATCH,Amount 6713.43 vs sum of line items 6198.52
+salesforce,opportunity,006VSGpD4MErVrCYVV,E0763,Amount,AMOUNT_MISMATCH,Amount 20387.61 vs sum of line items 21159.39
+salesforce,opportunity,006CdbSKTXlWPlkI4G,E0856,Amount,AMOUNT_MISMATCH,Amount 27749.56 vs sum of line items 30026.22
+odoo,res_partner,108,C001,name,NAME_VARIANT,nopunct: 'Hall Solutions Berhad' -> 'Hall Solutions Berhad'
+odoo,res_partner,75,C004,vat,FORMAT_VARIANT,'199710041614' -> 'MY199710041614'
+odoo,res_partner,53,C007,name,NAME_VARIANT,upper: 'Clark Logistics Sdn. Bhd.' -> 'CLARK LOGISTICS SDN. BHD.'
+odoo,res_partner,125,C012,name,NAME_VARIANT,upper: 'Jackson Logistics Holdings Berhad' -> 'JACKSON LOGISTICS HOLDINGS BERHAD'
+odoo,res_partner,105,C013,name,NAME_VARIANT,nopunct: 'Daniel Industries Sdn. Bhd.' -> 'Daniel Industries Sdn Bhd'
+odoo,res_partner,28,C017,name,NAME_VARIANT,abbrev: 'Bowman Systems Berhad' -> 'Bowman Systems Bhd'
+odoo,res_partner,110,C020,name,NAME_VARIANT,upper: 'Cameron Engineering Berhad' -> 'CAMERON ENGINEERING BERHAD'
+odoo,res_partner,74,C032,vat,MISSING_VAT,Registration number missing
+odoo,res_partner,93,C033,name,NAME_VARIANT,upper: 'Ellis Solutions Berhad' -> 'ELLIS SOLUTIONS BERHAD'
+odoo,res_partner,91,C034,email,NULL_OPTIONAL_FIELD,Email set to null
+odoo,res_partner,19,C038,name,NAME_VARIANT,nopunct: 'Richards Logistics Sdn. Bhd.' -> 'Richards Logistics Sdn Bhd'
+odoo,res_partner,58,C041,name,NAME_VARIANT,abbrev: 'Robinson Ventures Berhad' -> 'Robinson Ventures Bhd'
+odoo,res_partner,127,C046,vat,MISSING_VAT,Registration number missing
+odoo,res_partner,49,C054,name,NAME_VARIANT,upper: 'Maddox Logistics Sdn. Bhd.' -> 'MADDOX LOGISTICS SDN. BHD.'
+odoo,res_partner,129,C062,email,NULL_OPTIONAL_FIELD,Email set to null
+odoo,res_partner,128,C063,name,NAME_VARIANT,upper: 'Chavez Engineering Sdn. Bhd.' -> 'CHAVEZ ENGINEERING SDN. BHD.'
+odoo,res_partner,104,C067,name,NAME_VARIANT,nopunct: 'Mason Resources Sdn. Bhd.' -> 'Mason Resources Sdn Bhd'
+odoo,res_partner,57,C068,name,NAME_VARIANT,nopunct: 'White Industries Sdn. Bhd.' -> 'White Industries Sdn Bhd'
+odoo,res_partner,50,C075,vat,MISSING_VAT,Registration number missing
+odoo,res_partner,42,C094,name,NAME_VARIANT,upper: 'Anderson Engineering Sdn. Bhd.' -> 'ANDERSON ENGINEERING SDN. BHD.'
+odoo,res_partner,118,C100,vat,FORMAT_VARIANT,'201502659156' -> 'MY201502659156'
+odoo,res_partner,9,C110,name,NAME_VARIANT,upper: 'Walker Logistics Berhad' -> 'WALKER LOGISTICS BERHAD'
+odoo,res_partner,47,C122,name,NAME_VARIANT,nopunct: 'Caldwell Systems Sdn. Bhd.' -> 'Caldwell Systems Sdn Bhd'
+odoo,res_partner,82,C128,vat,FORMAT_VARIANT,'201803210639' -> 'MY201803210639'
+odoo,product_product,15,P18,categ_name,NULL_OPTIONAL_FIELD,Category set to null
+odoo,sale_order,391,E0079,amount_untaxed,HEADER_MISMATCH,Header untaxed 35572.74 vs sum of lines 33150.17
+odoo,sale_order,252,E0136,amount_untaxed,HEADER_MISMATCH,Header untaxed 947.71 vs sum of lines 869.86
+odoo,sale_order,347,E0243,amount_untaxed,HEADER_MISMATCH,Header untaxed 19882.48 vs sum of lines 21992.21
+odoo,sale_order,95,E0284,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,211,E0338,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,13,E0354,amount_untaxed,HEADER_MISMATCH,Header untaxed 12803.45 vs sum of lines 14021.83
+odoo,sale_order,169,E0438,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,382,E0461,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,193,E0477,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,246,E0480,amount_untaxed,HEADER_MISMATCH,Header untaxed 4461.84 vs sum of lines 4184.53
+odoo,sale_order,145,E0483,amount_untaxed,HEADER_MISMATCH,Header untaxed 18185.22 vs sum of lines 17521.05
+odoo,sale_order,299,E0536,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,241,E0538,amount_untaxed,HEADER_MISMATCH,Header untaxed 6986.42 vs sum of lines 6433.20
+odoo,sale_order,129,E0544,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,290,E0658,amount_untaxed,HEADER_MISMATCH,Header untaxed 3326.89 vs sum of lines 3126.95
+odoo,sale_order,275,E0735,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,298,E0792,validity_date,NULL_OPTIONAL_FIELD,validity_date set to null
+odoo,sale_order,449,E0823,amount_untaxed,HEADER_MISMATCH,Header untaxed 42425.19 vs sum of lines 45483.89

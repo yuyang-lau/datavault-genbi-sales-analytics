@@ -1,0 +1,81 @@
+id,name,partner_id,user_id,stage_id,expected_revenue,probability,date_deadline,active,type,create_date,write_date
+468,Licence Renewal / Pierce Engineering,20,11,3,27873.52,0,2026-01-27,False,opportunity,2025-09-12 10:57:03,2026-01-27 14:27:22
+488,System Upgrade / Humphrey Systems,94,17,2,31466.25,30,2025-10-14,True,opportunity,2025-09-20 18:03:12,2026-01-18 15:16:17
+308,Annual Supply Agreement / Mckay Systems,52,18,2,1558.09,30,2025-08-22,True,opportunity,2025-06-21 18:52:58,2026-01-11 10:05:15
+129,Maintenance Plan / Garcia Systems,100,19,4,16931.05,100,2026-01-02,True,opportunity,2025-03-19 14:48:07,2026-01-02 15:10:14
+590,Pilot Project / Maldonado Technologies,78,11,4,27996.28,100,2026-01-03,True,opportunity,2025-11-14 12:12:10,2026-01-03 13:12:27
+531,Annual Supply Agreement / Edwards Holdings,109,9,4,3528.10,100,2026-01-07,True,opportunity,2025-10-15 10:15:29,2026-01-07 10:04:33
+351,Service Contract / Rodriguez Industries,77,13,3,13957.03,0,2026-01-17,False,opportunity,2025-07-11 10:18:25,2026-01-17 09:28:37
+184,Service Contract / Evans Solutions,37,14,2,79970.91,30,2025-05-08,True,opportunity,2025-04-14 16:13:49,2026-01-13 12:11:15
+182,Expansion Order / White Industries,57,13,2,7093.41,30,2025-07-01,True,opportunity,2025-04-14 09:13:23,2026-01-06 14:13:44
+353,Licence Renewal / Nguyen Systems,68,15,3,8757.04,0,2026-01-07,False,opportunity,2025-07-12 12:49:23,2026-01-07 10:35:48
+262,Pilot Project / Blair Supplies,85,20,4,40735.50,100,2026-01-06,True,opportunity,2025-05-28 17:15:42,2026-01-06 14:09:37
+27,Equipment Package / Kim Industries,71,11,4,42161.46,100,2026-01-16,True,opportunity,2025-01-14 13:23:58,2026-01-16 14:40:48
+237,Q1 Replenishment / Daniel Industries,105,19,2,5503.70,30,2025-06-21,True,opportunity,2025-05-11 14:22:37,2026-01-16 10:05:52
+132,Expansion Order / Daniel Engineering,66,14,4,15489.36,100,2026-01-12,True,opportunity,2025-03-20 10:44:53,2026-01-12 12:54:51
+248,Equipment Package / Perez Ventures,132,7,3,20923.13,0,2026-01-12,False,opportunity,2025-05-20 12:16:24,2026-01-12 17:23:59
+284,Equipment Package / Conner Ventures,117,12,2,59573.76,30,2025-08-21,True,opportunity,2025-06-08 16:25:15,2026-01-21 12:41:09
+165,Expansion Order / Mueller Resources,82,15,4,9938.40,100,2026-01-16,True,opportunity,2025-04-04 08:33:23,2026-01-16 12:11:00
+645,Service Contract / Perez Ventures,132,10,4,3846.42,100,2026-01-15,True,opportunity,2025-12-12 15:14:54,2026-01-15 16:40:08
+397,Expansion Order / Smith Systems,61,13,3,39070.88,0,2026-01-14,False,opportunity,2025-08-02 15:27:56,2026-01-14 09:06:45
+365,Service Contract / Perez Ventures,132,19,4,30892.80,100,2026-01-09,True,opportunity,2025-07-17 12:38:21,2026-01-09 09:46:01
+372,Expansion Order / Moreno Marketing,39,7,2,928.91,30,2025-10-01,True,opportunity,2025-07-20 11:27:43,2026-01-24 14:21:21
+358,Annual Supply Agreement / Hall Industries,11,9,2,94175.74,30,2025-09-20,True,opportunity,2025-07-15 14:18:45,2026-01-19 16:45:30
+161,Annual Supply Agreement / Rodriguez Industries,77,9,3,624.64,0,2026-01-14,False,opportunity,2025-04-02 14:49:04,2026-01-14 09:46:59
+672,Service Contract / Baker Holdings,45,19,4,195.56,100,2026-01-15,True,opportunity,2025-12-26 15:40:13,2026-01-15 18:52:36
+205,Expansion Order / Rodriguez Industries,77,18,2,70568.16,30,2025-06-01,True,opportunity,2025-04-22 08:45:32,2026-01-17 16:43:06
+172,Pilot Project / Moreno Marketing,39,8,4,55808.48,100,2026-01-13,True,opportunity,2025-04-08 16:01:09,2026-01-13 18:19:00
+135,Pilot Project / Joyce Technologies,46,20,4,36882.17,100,2026-01-13,True,opportunity,2025-03-22 10:14:54,2026-01-13 10:50:45
+512,Service Contract / Collins Holdings,34,7,3,11301.01,0,2026-01-11,False,opportunity,2025-10-05 13:02:08,2026-01-11 12:33:30
+217,Bulk Order / West Holdings,54,20,4,2258.98,100,2026-01-27,True,opportunity,2025-04-28 15:51:04,2026-01-27 18:39:38
+302,Pilot Project / Rodriguez Industries,77,8,4,42082.65,100,2026-01-28,True,opportunity,2025-06-19 13:21:32,2026-01-28 12:46:32
+722,Service Contract / Wong Logistics,113,11,3,31419.40,60,2026-05-11,True,opportunity,2026-01-25 15:48:54,2026-01-27 08:48:54
+696,Expansion Order / Evans Solutions,37,16,3,12950.68,60,2026-02-04,True,opportunity,2026-01-14 12:11:24,2026-01-28 08:11:24
+713,Service Contract / Blair Supplies,85,20,3,32817.93,60,2026-02-28,True,opportunity,2026-01-22 11:54:13,2026-01-31 23:59:59
+727,Bulk Order / Mckay Systems,52,17,2,32662.68,30,2026-02-23,True,opportunity,2026-01-31 09:48:12,2026-01-31 23:59:59
+688,Q1 Replenishment / Mueller Resources,82,19,1,4505.70,10,2026-04-15,True,opportunity,2026-01-07 10:50:46,2026-01-31 23:59:59
+701,Bulk Order / Smith Solutions,84,8,1,33395.07,10,2026-04-18,True,opportunity,2026-01-16 18:40:01,2026-01-31 23:59:59
+704,Maintenance Plan / Parker Supplies,124,11,3,936.96,60,2026-05-07,True,opportunity,2026-01-18 12:44:31,2026-01-23 10:44:31
+716,Pilot Project / Rodriguez Industries,77,13,4,34448.18,100,2026-01-31,True,opportunity,2026-01-24 08:25:03,2026-01-31 00:59:59
+695,Annual Supply Agreement / Rodriguez Industries,77,7,4,541.20,100,2026-01-29,True,opportunity,2026-01-13 17:18:48,2026-01-29 21:18:48
+683,Service Contract / Humphrey Systems,94,16,1,878.93,10,2026-04-17,True,opportunity,2026-01-03 11:27:46,2026-01-31 23:59:59
+730,Maintenance Plan / Rocha Engineering,74,11,3,10272.41,60,2026-05-13,True,opportunity,2026-01-31 15:28:42,2026-01-31 23:59:59
+728,Service Contract / Daniel Engineering,66,15,2,2564.28,30,2026-05-06,True,opportunity,2026-01-31 12:17:50,2026-01-31 23:59:59
+684,Equipment Package / Blair Supplies,85,7,3,38822.70,60,2026-03-06,True,opportunity,2026-01-04 15:37:58,2026-01-19 09:37:58
+705,Equipment Package / Hurst Engineering,107,9,2,3042.51,30,2026-05-07,True,opportunity,2026-01-19 08:45:40,2026-01-19 10:45:40
+712,Pilot Project / Lee Resources,86,11,1,37157.79,10,2026-02-05,True,opportunity,2026-01-22 11:43:21,2026-01-31 23:59:59
+723,Licence Renewal / Jones Supplies,21,20,3,45483.89,60,2026-02-11,True,opportunity,2026-01-28 12:49:42,2026-01-31 23:59:59
+702,Q1 Replenishment / Ross Holdings,65,17,1,5899.35,10,2026-02-06,True,opportunity,2026-01-16 18:43:16,2026-01-31 23:59:59
+699,Maintenance Plan / Moreno Marketing,39,20,3,58859.47,0,2026-01-31,False,opportunity,2026-01-15 10:36:51,2026-01-31 01:59:59
+717,Service Contract / Jackson Logistics,125,16,1,200.70,10,2026-05-13,True,opportunity,2026-01-24 11:30:12,2026-01-31 23:59:59
+681,System Upgrade / Hall Solutions,108,6,3,1600.14,60,2026-03-03,True,opportunity,2026-01-02 10:36:32,2026-01-13 04:36:32
+703,Maintenance Plan / Rios Ventures,96,20,2,10637.60,30,2026-04-16,True,opportunity,2026-01-17 16:58:01,2026-01-31 23:59:59
+693,Pilot Project / Brown Trading,90,10,4,5566.09,100,2026-01-30,True,opportunity,2026-01-11 13:17:16,2026-01-30 03:59:59
+691,Maintenance Plan / Perez Ventures,132,8,3,74096.49,60,2026-03-21,True,opportunity,2026-01-09 11:59:44,2026-01-18 14:59:44
+715,System Upgrade / Brown Marketing,48,19,1,29302.98,10,2026-03-30,True,opportunity,2026-01-23 08:50:24,2026-01-31 23:59:59
+720,Service Contract / Evans Solutions,37,15,2,2379.16,30,2026-05-03,True,opportunity,2026-01-24 15:12:32,2026-01-31 23:59:59
+718,Q1 Replenishment / Rocha Engineering,74,12,4,1443.50,100,2026-01-31,True,opportunity,2026-01-24 12:12:02,2026-01-31 09:59:59
+687,Expansion Order / Baker Resources,91,19,1,679.10,10,2026-04-02,True,opportunity,2026-01-07 10:35:27,2026-01-31 23:59:59
+690,Equipment Package / Walter Logistics,26,11,4,31471.60,100,2026-01-30,True,opportunity,2026-01-08 13:51:40,2026-01-30 22:59:59
+694,Expansion Order / Foster Logistics,56,7,2,29322.96,30,2026-04-16,True,opportunity,2026-01-11 17:04:16,2026-01-31 23:59:59
+726,Expansion Order / Daniel Industries,105,6,2,23641.17,30,2026-05-21,True,opportunity,2026-01-30 10:03:45,2026-01-31 23:59:59
+708,Expansion Order / Herrera Supplies,15,14,3,9523.95,0,2026-01-30,False,opportunity,2026-01-20 12:46:08,2026-01-30 21:59:59
+707,System Upgrade / Humphrey Systems,94,9,2,33305.13,30,2026-02-12,True,opportunity,2026-01-20 09:05:42,2026-01-31 23:59:59
+724,Q1 Replenishment / Garcia Systems,100,16,2,840.50,30,2026-02-24,True,opportunity,2026-01-29 16:33:12,2026-01-31 23:59:59
+689,Service Contract / Wright Solutions,115,18,1,36179.41,10,2026-01-25,True,opportunity,2026-01-07 12:33:10,2026-01-31 23:59:59
+729,System Upgrade / Clark Technologies,119,15,2,42360.66,30,2026-02-25,True,opportunity,2026-01-31 14:25:16,2026-01-31 23:59:59
+714,Service Contract / Ross Holdings,65,15,2,1790.37,30,2026-02-17,True,opportunity,2026-01-22 14:07:30,2026-01-31 23:59:59
+706,Annual Supply Agreement / White Industries,57,7,3,51742.56,60,2026-02-23,True,opportunity,2026-01-19 16:08:58,2026-01-20 01:08:58
+698,Licence Renewal / Tucker Logistics,44,11,2,1268.98,30,2026-03-26,True,opportunity,2026-01-14 15:44:17,2026-01-31 23:59:59
+692,Maintenance Plan / Callahan Technologies,114,7,4,1093.12,100,2026-01-19,True,opportunity,2026-01-10 10:42:56,2026-01-19 14:42:56
+686,Pilot Project / Lee Resources,101,17,3,4142.55,60,2026-01-25,True,opportunity,2026-01-06 13:19:05,2026-01-18 13:19:05
+685,Licence Renewal / White Industries,57,14,4,535.75,100,2026-01-15,True,opportunity,2026-01-05 18:23:34,2026-01-15 19:23:34
+697,Expansion Order / Parsons Holdings,88,8,4,47834.30,100,2026-01-31,True,opportunity,2026-01-14 13:38:42,2026-01-31 00:59:59
+721,System Upgrade / Maddox Logistics,49,6,3,69175.88,60,2026-03-31,True,opportunity,2026-01-25 11:32:22,2026-01-28 08:32:22
+709,System Upgrade / Rodriguez Industries,77,16,2,28058.16,30,2026-03-03,True,opportunity,2026-01-21 11:08:34,2026-01-31 23:59:59
+719,Annual Supply Agreement / Tucker Logistics,44,10,3,3766.75,0,2026-01-30,False,opportunity,2026-01-24 14:51:15,2026-01-30 13:59:59
+682,Pilot Project / Hernandez Ventures,95,11,1,3431.75,10,2026-04-03,True,opportunity,2026-01-02 15:55:51,2026-01-08 11:55:51
+711,System Upgrade / Hurst Engineering,107,13,1,32221.54,10,2026-04-10,True,opportunity,2026-01-22 08:43:36,2026-01-29 06:43:36
+710,System Upgrade / Daniel Engineering,66,17,3,984.00,60,2026-05-05,True,opportunity,2026-01-22 08:18:55,2026-01-27 23:18:55
+725,Q1 Replenishment / Smith Solutions,84,11,2,5984.80,30,2026-04-30,True,opportunity,2026-01-29 16:42:50,2026-01-31 23:59:59
+700,Q1 Replenishment / Walter Logistics,26,8,2,15621.42,0,2026-01-31,False,opportunity,2026-01-16 15:10:19,2026-01-31 02:59:59

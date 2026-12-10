@@ -1,0 +1,5 @@
+id,name,sequence,is_won
+1,New,1,False
+2,Qualified,2,False
+3,Proposition,3,False
+4,Won,4,True

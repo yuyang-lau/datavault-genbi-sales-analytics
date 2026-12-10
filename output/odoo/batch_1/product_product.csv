@@ -1,0 +1,35 @@
+id,default_code,name,categ_name,list_price
+1,SKU-1001,Standard Battery Pack,All / Saleable / Services,34.17
+2,SKU-1002,Compact Controller,All / Saleable / Services,107.15
+3,SKU-1005,Advanced Support Plan,All / Saleable / Consumables,822.18
+4,SKU-1006,Compact Scanner,All / Saleable / Software,2387.28
+5,SKU-1007,Rapid Router,All / Saleable / Hardware,2338.18
+6,SKU-1008,Advanced Gateway,All / Saleable / Consumables,40.14
+7,SKU-1009,Advanced Cable Kit,All / Saleable / Software,78.08
+8,SKU-1010,Secure Tablet,All / Saleable / Hardware,82.59
+9,SKU-1011,Portable Router,All / Saleable / Accessories,57.99
+10,SKU-1012,Heavy-Duty Terminal,All / Saleable / Software,39.32
+11,SKU-1013,Standard Sensor,All / Saleable / Services,594.79
+12,SKU-1014,Smart Scanner,All / Saleable / Consumables,48.89
+13,SKU-1016,Industrial Server,All / Saleable / Accessories,1656.40
+14,SKU-1017,Advanced Scanner,All / Saleable / Hardware,213.69
+15,SKU-1018,Premium Printer,,1549.63
+16,SKU-1021,Advanced Printer,All / Saleable / Software,144.35
+17,SKU-1022,Smart Gateway,All / Saleable / Consumables,536.31
+18,SKU-1023,Secure Controller,All / Saleable / Consumables,247.78
+19,SKU-1024,Modular Gateway,All / Saleable / Consumables,203.71
+20,SKU-1025,Premium License Pack,All / Saleable / Software,483.00
+21,SKU-1026,Advanced Terminal,All / Saleable / Services,144.09
+22,SKU-1027,Portable Printer,All / Saleable / Services,67.61
+23,SKU-1028,Smart Display,All / Saleable / Services,1209.47
+24,SKU-1029,Portable Gateway,All / Saleable / Hardware,2805.51
+25,SKU-1030,Modular Server,All / Saleable / Hardware,3064.03
+26,SKU-1031,Industrial Tablet,All / Saleable / Consumables,509.82
+27,SKU-1032,Compact Server,All / Saleable / Accessories,470.71
+28,SKU-1033,Standard Display,All / Saleable / Software,1940.34
+29,SKU-1034,Advanced License Pack,All / Saleable / Hardware,1408.33
+30,SKU-1035,Heavy-Duty Tablet,All / Saleable / Consumables,186.15
+31,SKU-1036,Portable Battery Pack,All / Saleable / Hardware,1329.70
+32,SKU-1037,Smart Support Plan,All / Saleable / Hardware,3377.31
+33,SKU-1039,Portable Controller,All / Saleable / Software,49.20
+34,SKU-1040,Rapid Sensor,All / Saleable / Services,3665.37
