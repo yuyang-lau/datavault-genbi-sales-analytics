@@ -1,398 +1,600 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relationship map · Source-Independent Sales DW</title>
+  <title>VaultLens · Source-Independent Sales Warehouse Blueprint</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --dot: #cbd5e1;
+      --page-bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --glass: rgba(15, 23, 42, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --dot: rgba(148, 163, 184, 0.22);
+      --line: #475569;
+      --canvas-bg: #090e1a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --page-bg: #f1f5fb;
       --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --glass: rgba(255, 255, 255, 0.9);
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --text: #0f172a;
       --muted: #64748b;
-      --primary: #4f46e5;
-      --primary-soft: #eef2ff;
-      --pk: #d97706;
-      --fk: #2563eb;
+      --accent: #4f46e5;
+      --accent-2: #0284c7;
+      --accent-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --dot: #cbd5e1;
       --line: #94a3b8;
-      --line-active: #4f46e5;
+      --canvas-bg: #f9fbff;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; flex-direction: column; user-select: none; }
+    body {
+      background: var(--page-bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(56, 189, 248, 0.14), transparent),
+        radial-gradient(ellipse 65% 40% at 85% 0%, rgba(139, 92, 246, 0.14), transparent);
+      transition: background 0.25s, color 0.25s;
+    }
 
-    /* Top Toolbar */
-    header {
-      height: 54px; background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 30;
+    /* Top Bar */
+    .topbar {
+      height: 62px; background: var(--glass); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 40;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
-    .brand-icon {
-      width: 28px; height: 28px; border-radius: 7px; background: var(--primary-soft); color: var(--primary);
-      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; border: 1px solid #c7d2fe;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #090e1a; display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
     }
-    .live-pill {
-      font-size: 0.65rem; font-weight: 700; color: #059669; background: #ecfdf5;
-      border: 1px solid #a7f3d0; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.4px;
+    .brand-name { font-size: 1rem; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-name span {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .search-box {
-      position: relative; flex: 0 1 260px; display: flex; align-items: center;
-    }
-    .search-box input {
-      width: 100%; height: 32px; padding: 0 28px 0 30px; border-radius: 7px;
-      border: 1px solid var(--border); background: #f8fafc; font-size: 0.8rem; color: var(--text); outline: none;
-    }
-    .search-box input:focus { border-color: var(--primary); background: #fff; }
-    .search-icon { position: absolute; left: 9px; color: var(--muted); font-size: 0.8rem; pointer-events: none; }
-    .kbd {
-      position: absolute; right: 7px; font-size: 0.68rem; color: var(--muted);
-      background: #fff; border: 1px solid var(--border); padding: 0 5px; border-radius: 4px;
-    }
-    .toolbar-filters { display: flex; align-items: center; gap: 8px; }
-    .filter-label { font-size: 0.78rem; color: var(--muted); }
-    select, .pill-btn {
-      height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border);
-      background: var(--surface); font-size: 0.78rem; font-weight: 500; color: var(--text); cursor: pointer;
-    }
-    .pill-btn.active { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; font-weight: 600; }
-    .hint-group { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--muted); }
-    .zoom-controls { display: flex; align-items: center; gap: 4px; }
-    .icon-btn {
-      width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 0.85rem;
-    }
-    .icon-btn:hover { background: #f1f5f9; }
-    .zoom-readout { font-size: 0.76rem; color: var(--muted); min-width: 38px; text-align: center; }
+    .brand-sub { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
 
-    /* Pan/Zoom Viewport */
+    .status-cluster { display: flex; align-items: center; gap: 12px; font-size: 0.78rem; color: var(--muted); }
+    .conn-badge {
+      display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--emerald);
+      background: var(--emerald-soft); border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem;
+    }
+    .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .db-pill {
+      display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text);
+      background: var(--surface-2); border: 1px solid var(--border); padding: 5px 11px; border-radius: 8px;
+    }
+    .db-pill span { font-weight: 400; color: var(--muted); }
+    .theme-btn {
+      height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 5px;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero Section */
+    .container { max-width: 1400px; width: 100%; margin: 0 auto; padding: 26px 28px 18px; flex: 1; display: flex; flex-direction: column; }
+    .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.7px; line-height: 1.15; }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: 0.92rem; color: var(--muted); margin-top: 7px; max-width: 620px; }
+
+    .stat-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 18px; min-width: 152px; display: flex; align-items: center; gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .stat-icon {
+      width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-size: 0.95rem; font-weight: 700;
+    }
+    .stat-icon.t { background: var(--accent-soft); color: var(--accent); }
+    .stat-icon.r { background: var(--emerald-soft); color: var(--emerald); }
+    .stat-icon.s { background: var(--violet-soft); color: var(--violet); }
+    .stat-val { font-size: 1.2rem; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.7px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+    /* Explorer Card */
+    .explorer-frame {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .frame-toolbar {
+      min-height: 56px; padding: 9px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); position: relative; z-index: 20;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .map-label { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; margin-right: 4px; }
+    .live-tag {
+      font-size: 0.62rem; font-weight: 700; color: var(--emerald); background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 2px 7px; border-radius: 999px;
+    }
+    .search-wrap { position: relative; width: 215px; }
+    .search-wrap input {
+      width: 100%; height: 32px; padding: 0 26px 0 28px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 0.77rem; color: var(--text); outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-wrap .s-ico { position: absolute; left: 9px; top: 8px; font-size: 0.74rem; color: var(--muted); }
+    .search-wrap .s-key {
+      position: absolute; right: 7px; top: 6px; font-size: 0.64rem; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px;
+    }
+    .ctl-group { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); position: relative; }
+    select, .tbl-picker-btn, .preset-btn {
+      height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 0.76rem; font-weight: 600; color: var(--text); cursor: pointer; transition: 0.15s;
+    }
+    .tbl-picker-btn { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .preset-btn { font-weight: 500; color: var(--muted); }
+    .preset-btn:hover, .preset-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* Table Selector Popover */
+    .picker-popover {
+      position: absolute; top: 38px; left: 0; width: 275px; max-height: 340px; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px;
+      box-shadow: var(--shadow); padding: 10px; display: none; z-index: 50;
+    }
+    .picker-popover.open { display: block; }
+    .picker-actions { display: flex; justify-content: space-between; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .picker-actions button { background: none; border: none; color: var(--accent); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .picker-item {
+      display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px;
+      font-size: 0.76rem; color: var(--text); cursor: pointer;
+    }
+    .picker-item:hover { background: var(--surface-2); }
+    .picker-item span { margin-left: auto; font-size: 0.65rem; color: var(--muted); }
+
+    .zoom-bar { display: flex; align-items: center; gap: 4px; }
+    .z-btn {
+      width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 0.82rem;
+    }
+    .z-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .z-val { font-size: 0.74rem; color: var(--muted); min-width: 36px; text-align: center; font-weight: 600; }
+
+    /* Interactive Canvas */
     #viewport {
-      flex: 1; position: relative; overflow: hidden; cursor: grab;
-      background-color: var(--bg);
+      height: 575px; position: relative; overflow: hidden; cursor: grab; user-select: none;
+      background-color: var(--canvas-bg);
       background-image: radial-gradient(var(--dot) 1.15px, transparent 1.15px);
       background-size: 20px 20px;
     }
     #viewport.panning { cursor: grabbing; }
-    #world {
-      position: absolute; top: 0; left: 0; transform-origin: 0 0;
-      width: 3200px; height: 2200px;
+    #world { position: absolute; top: 0; left: 0; width: 3400px; height: 2200px; transform-origin: 0 0; }
+    svg#edges { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .edge-path { fill: none; stroke: var(--line); stroke-width: 1.4; transition: stroke 0.15s, stroke-width 0.15s, opacity 0.15s; }
+    .edge-path.active {
+      stroke: var(--accent); stroke-width: 2.3;
+      stroke-dasharray: 7 4;
+      animation: flowDash 0.9s linear infinite;
     }
-    svg#edges {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+    @keyframes flowDash { to { stroke-dashoffset: -22; } }
+    .edge-path.dimmed { opacity: 0.14; }
+    .card-sym { font-size: 11px; font-weight: 800; fill: var(--muted); }
+    .card-sym.active { fill: var(--accent); }
+
+    /* Swimlane Zone Labels (shown in All Schemas mode) */
+    .zone-banner {
+      position: absolute; top: 14px; padding: 5px 12px; border-radius: 8px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
+      border: 1px dashed var(--border-strong); color: var(--muted); background: var(--glass);
+      pointer-events: none;
     }
-    .edge-path { fill: none; stroke: var(--line); stroke-width: 1.4; transition: stroke 0.15s, stroke-width 0.15s; }
-    .edge-path.active { stroke: var(--line-active); stroke-width: 2.2; }
-    .edge-path.dimmed { opacity: 0.18; }
-    .card-label { font-size: 11px; font-weight: 600; fill: #64748b; }
-    .card-label.active { fill: var(--primary); }
 
     /* Table Cards */
-    .table-card {
-      position: absolute; width: 252px; background: var(--surface);
-      border: 1px solid var(--border-strong); border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      transition: box-shadow 0.15s, border-color 0.15s, opacity 0.15s;
-      cursor: default;
+    .t-card {
+      position: absolute; width: 250px; background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 11px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
     }
-    .table-card:hover, .table-card.active {
-      border-color: var(--primary);
-      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.14);
+    [data-theme="light"] .t-card { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .t-card:hover, .t-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 12px 26px rgba(0, 0, 0, 0.32);
       z-index: 15;
     }
-    .table-card.dimmed { opacity: 0.25; }
-    .card-head {
-      padding: 10px 12px 8px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-start; gap: 9px; cursor: move;
-      border-radius: 10px 10px 0 0; background: #ffffff;
+    .t-card.dimmed { opacity: 0.22; }
+    .t-head {
+      padding: 9px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 9px;
+      cursor: move; border-radius: 11px 11px 0 0; background: var(--surface-2);
     }
-    .tbl-badge {
-      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; margin-top: 1px;
-      background: var(--primary-soft); color: var(--primary);
-      display: grid; place-items: center; font-size: 0.72rem; font-weight: 700;
+    .t-ico {
+      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800;
     }
-    .tbl-badge.mart { background: #ecfdf5; color: #059669; }
-    .tbl-title { font-size: 0.83rem; font-weight: 700; color: var(--text); line-height: 1.2; word-break: break-word; }
-    .tbl-schema { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-    .col-list { list-style: none; padding: 4px 0; }
-    .col-row {
+    .ico-dim, .ico-dimension { background: var(--emerald-soft); color: var(--emerald); }
+    .ico-fact { background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.22)); color: var(--accent); }
+    .ico-hub { background: var(--violet-soft); color: var(--violet); }
+    .ico-link { background: var(--accent-soft); color: var(--accent); }
+    .ico-sat { background: var(--amber-soft); color: var(--amber); }
+    .t-name { font-size: 0.82rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .t-sub { font-size: 0.68rem; color: var(--muted); }
+    .t-cols { list-style: none; padding: 3px 0; }
+    .t-col {
       padding: 4px 12px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.74rem; border-bottom: 1px solid #f1f5f9;
+      font-size: 0.73rem; border-bottom: 1px solid var(--border);
     }
-    .col-row:last-child { border-bottom: none; }
-    .col-left { display: flex; align-items: center; gap: 5px; overflow: hidden; }
-    .key-pill { font-size: 0.63rem; font-weight: 800; letter-spacing: 0.2px; flex-shrink: 0; }
-    .key-pk { color: var(--pk); }
-    .key-fk { color: var(--fk); }
-    .col-name { color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .col-type { color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.69rem; flex-shrink: 0; margin-left: 6px; }
-    .more-toggle {
-      padding: 6px 12px; font-size: 0.72rem; color: var(--muted); cursor: pointer;
-      border-top: 1px solid #f1f5f9; border-radius: 0 0 10px 10px;
+    .t-col:last-child { border-bottom: none; }
+    .t-col-l { display: flex; align-items: center; gap: 5px; overflow: hidden; }
+    .k-badge { font-size: 0.61rem; font-weight: 800; flex-shrink: 0; padding: 0 4px; border-radius: 3px; }
+    .k-pk { color: var(--amber); background: var(--amber-soft); }
+    .k-fk { color: var(--accent); background: var(--accent-soft); }
+    .c-txt { color: var(--text); opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-type { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.67rem; margin-left: 6px; flex-shrink: 0; }
+    .t-more {
+      padding: 6px 12px; font-size: 0.71rem; color: var(--muted); cursor: pointer;
+      border-top: 1px solid var(--border); border-radius: 0 0 11px 11px; background: var(--surface-2);
     }
-    .more-toggle:hover { color: var(--primary); background: #f8fafc; }
+    .t-more:hover { color: var(--accent); }
 
-    /* Right Info Drawer */
+    /* Frame Footer Legend */
+    .frame-footer {
+      min-height: 42px; padding: 6px 18px; border-top: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.73rem; color: var(--muted);
+    }
+    .legend-items { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .leg-item { display: flex; align-items: center; gap: 6px; }
+    .leg-line { width: 16px; height: 2px; background: var(--accent); display: inline-block; }
+    .leg-pill { font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+
+    /* Page Footer */
+    .page-footer {
+      max-width: 1400px; width: 100%; margin: 0 auto; padding: 14px 28px 22px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.9px; color: var(--muted); text-transform: uppercase;
+    }
+
+    /* Slide-over Documentation Drawer */
     #drawer {
-      position: fixed; top: 54px; right: 0; width: 350px; height: calc(100vh - 54px);
+      position: fixed; top: 62px; right: 0; width: 380px; max-width: 100vw; height: calc(100vh - 62px);
       background: var(--surface); border-left: 1px solid var(--border);
-      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.06);
-      padding: 20px; overflow-y: auto; z-index: 25;
-      transform: translateX(100%); transition: transform 0.2s ease;
-      user-select: text;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.35);
+      padding: 22px; overflow-y: auto; z-index: 45;
+      transform: translateX(100%); transition: transform 0.22s ease;
     }
     #drawer.open { transform: translateX(0); }
-    .drawer-close { float: right; border: none; background: none; font-size: 1.1rem; color: var(--muted); cursor: pointer; }
-    #drawer h2 { font-size: 1rem; margin-bottom: 6px; }
-    #drawer h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin: 16px 0 6px; }
-    #drawer p, #drawer li { font-size: 0.8rem; line-height: 1.5; color: #334155; margin-bottom: 6px; }
+    .d-close { float: right; background: none; border: none; font-size: 1.1rem; color: var(--muted); cursor: pointer; }
+    .d-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 0.67rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); margin-right: 5px;
+    }
+    #drawer h2 { font-size: 1.05rem; margin: 10px 0 6px; }
+    #drawer h3 { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin: 16px 0 6px; }
+    #drawer p, #drawer li { font-size: 0.8rem; line-height: 1.55; color: var(--text); opacity: 0.88; margin-bottom: 6px; }
     #drawer ul { padding-left: 16px; }
-    .tag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 0.7rem; font-weight: 600; background: var(--primary-soft); color: var(--primary); margin-right: 4px; }
+    code { background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 0.74rem; color: var(--accent); }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">⌘</div>
-      <span>Relationship map</span>
-      <span class="live-pill">● LIVE</span>
-    </div>
-
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="Find a table or column..." />
-      <span class="kbd">/</span>
-    </div>
-
-    <div class="toolbar-filters">
-      <span class="filter-label">Schema</span>
-      <select id="schemaFilter">
-        <option value="mart">mart (Star Schema · 6)</option>
-        <option value="raw_vault">raw_vault (Data Vault 2.0 · 17)</option>
-        <option value="all">All schemas (23)</option>
-      </select>
-      <button class="pill-btn active" id="countBadge">Tables 6</button>
-    </div>
-
-    <div class="hint-group">
-      <span>• Drag to pan · Scroll to zoom</span>
-      <div class="zoom-controls">
-        <button class="icon-btn" id="infoBtn" title="About Warehouse">ⓘ</button>
-        <button class="icon-btn" id="fitBtn" title="Fit to Screen">⛶</button>
-        <button class="icon-btn" id="zoomOutBtn" title="Zoom Out">−</button>
-        <span class="zoom-readout" id="zoomLabel">100%</span>
-        <button class="icon-btn" id="zoomInBtn" title="Zoom In">+</button>
+      <div class="brand-logo">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
       </div>
+      <div>
+        <div class="brand-name">vault<span>lens</span></div>
+        <div class="brand-sub">Warehouse Blueprint</div>
+      </div>
+    </div>
+
+    <div class="status-cluster">
+      <div class="conn-badge"><span class="conn-dot"></span> Lakehouse Active</div>
+      <div class="db-pill">⬡ lakehouse_crm_analytics <span>· Fabric</span></div>
+      <button class="theme-btn" id="themeBtn" title="Switch Dark / Light Theme">☀ Light</button>
     </div>
   </header>
 
-  <div id="viewport">
-    <div id="world">
-      <svg id="edges">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
-          </marker>
-          <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
-          </marker>
-        </defs>
-      </svg>
-    </div>
-  </div>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">◆ Source-Independent Data Architecture</div>
+        <h1>Trace how Salesforce &amp; Odoo <em>converge.</em></h1>
+        <p>Explore the 17-table Data Vault 2.0 integration layer and 6-table Dimensional Information Mart powering conversational GenBI analytics.</p>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon t">▦</div>
+          <div><div class="stat-val">23</div><div class="stat-lbl">Tables</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon r">⌘</div>
+          <div><div class="stat-val">24</div><div class="stat-lbl">Relationships</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon s">◈</div>
+          <div><div class="stat-val">2</div><div class="stat-lbl">Schemas</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explorer-frame">
+      <div class="frame-toolbar">
+        <div class="tb-left">
+          <div class="map-label">⌘ Relationship map <span class="live-tag">● LIVE</span></div>
+
+          <div class="search-wrap">
+            <span class="s-ico">🔍</span>
+            <input id="searchInput" type="text" placeholder="Find a table or column..." />
+            <span class="s-key">/</span>
+          </div>
+
+          <div class="ctl-group">
+            <span>Schema</span>
+            <select id="schemaSelect">
+              <option value="mart">mart (Star Schema · 6)</option>
+              <option value="raw_vault">raw_vault (Data Vault · 17)</option>
+              <option value="all">All schemas (23)</option>
+            </select>
+          </div>
+
+          <div class="ctl-group">
+            <button class="tbl-picker-btn" id="pickerBtn">Tables 6 ⌄</button>
+            <div class="picker-popover" id="pickerPopover">
+              <div class="picker-actions">
+                <button id="selectAllBtn">Select all in view</button>
+                <button id="clearAllBtn">Clear</button>
+              </div>
+              <div id="pickerList"></div>
+            </div>
+          </div>
+
+          <button class="preset-btn active" data-preset="mart" onclick="applyPreset('mart', this)">Star Schema</button>
+          <button class="preset-btn" data-preset="vault" onclick="applyPreset('vault', this)">Raw Vault 2.0</button>
+          <button class="preset-btn" data-preset="customer" onclick="applyPreset('customer', this)">Customer Lineage</button>
+          <button class="preset-btn" data-preset="event" onclick="applyPreset('event', this)">Event Lineage</button>
+        </div>
+
+        <div class="tb-right">
+          <span style="font-size:0.73rem; color:var(--muted);">Drag to pan · Scroll to zoom</span>
+          <div class="zoom-bar">
+            <button class="z-btn" id="infoBtn" title="Architecture Guide">ⓘ</button>
+            <button class="z-btn" id="fitBtn" title="Reset View">⛶</button>
+            <button class="z-btn" id="zoomOutBtn" title="Zoom Out">−</button>
+            <span class="z-val" id="zoomLabel">88%</span>
+            <button class="z-btn" id="zoomInBtn" title="Zoom In">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="viewport">
+        <div id="world">
+          <svg id="edges">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b" />
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="frame-footer">
+        <div class="legend-items">
+          <div class="leg-item"><span class="leg-line"></span> Foreign key (1 → *)</div>
+          <div class="leg-item"><span class="leg-pill k-pk">PK</span> Primary / SHA-256 Hash key</div>
+          <div class="leg-item"><span class="leg-pill k-fk">FK</span> Link / Dimension reference</div>
+          <div class="leg-item"><span style="color:var(--violet)">⬡</span> Hub · <span style="color:var(--accent)">⛓</span> Link · <span style="color:var(--amber)">◈</span> Satellite · <span style="color:var(--emerald)">◫</span> Mart</div>
+        </div>
+        <div>Hover any table to animate lineage ✦</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Built for Source-Agnostic GenBI Analytics · Bachelor Thesis Prototype</span>
+    <span>Data Vault 2.0 + Dimensional Information Mart</span>
+  </footer>
 
   <aside id="drawer">
-    <button class="drawer-close" id="closeDrawer">✕</button>
+    <button class="d-close" id="closeDrawer">✕</button>
     <div id="drawerBody"></div>
   </aside>
 
   <script>
+    const ROLE_ICONS = {
+      Dimension: "◫",
+      Fact: "⚡",
+      Hub: "⬡",
+      Link: "⛓",
+      Satellite: "◈"
+    };
+
     const TABLES = [
-      // ================= INFORMATION MART (STAR SCHEMA) =================
-      { id: "mart.dim_customer", name: "dim_customer", schema: "mart", role: "Dimension", x: 110, y: 90,
-        desc: "Conformed customer dimension combining Salesforce Accounts and Odoo Partners via canonical business key resolution.",
+      // INFORMATION MART (6)
+      { id: "mart.dim_customer", name: "dim_customer", schema: "mart", role: "Dimension", x: 90, y: 70,
+        desc: "Conformed customer dimension uniting Salesforce Accounts and Odoo Partners via canonical business key resolution.",
         cols: [
-          ["hk_customer", "varchar(64)", "PK"],
-          ["registration_number", "varchar(50)", ""],
-          ["match_method", "varchar(30)", ""],
-          ["sf_customer_name", "varchar(120)", ""],
-          ["odoo_customer_name", "varchar(120)", ""],
-          ["industry", "varchar(60)", ""],
-          ["email", "varchar(100)", ""],
-          ["country", "varchar(50)", ""],
-          ["source_presence", "varchar(20)", ""],
-          ["flag_missing_odoo_vat", "boolean", ""]
+          ["hk_customer","varchar(64)","PK"],["registration_number","varchar(50)",""],["match_method","varchar(30)",""],
+          ["sf_customer_name","varchar(120)",""],["odoo_customer_name","varchar(120)",""],["industry","varchar(60)",""],
+          ["email","varchar(100)",""],["country","varchar(50)",""],["source_presence","varchar(20)",""],["flag_missing_odoo_vat","boolean",""]
         ]
       },
-      { id: "mart.dim_salesperson", name: "dim_salesperson", schema: "mart", role: "Dimension", x: 110, y: 470,
-        desc: "Conformed sales representative dimension uniting Salesforce territory regions and Odoo CRM sales teams.",
+      { id: "mart.dim_salesperson", name: "dim_salesperson", schema: "mart", role: "Dimension", x: 90, y: 395,
+        desc: "Conformed sales representative dimension combining Salesforce regions and Odoo sales teams.",
         cols: [
-          ["hk_salesperson", "varchar(64)", "PK"],
-          ["employee_code", "varchar(30)", ""],
-          ["salesperson_name", "varchar(100)", ""],
-          ["email", "varchar(100)", ""],
-          ["region", "varchar(50)", ""],
-          ["sales_team", "varchar(50)", ""]
+          ["hk_salesperson","varchar(64)","PK"],["employee_code","varchar(30)",""],["salesperson_name","varchar(100)",""],
+          ["email","varchar(100)",""],["region","varchar(50)",""],["sales_team","varchar(50)",""]
         ]
       },
-      { id: "mart.fact_sales_event", name: "fact_sales_event", schema: "mart", role: "Fact", x: 520, y: 180,
-        desc: "Event-grain sales fact table containing unified lifecycle statuses, governed MYR measures, and header-to-line audit flags.",
+      { id: "mart.fact_sales_event", name: "fact_sales_event", schema: "mart", role: "Fact", x: 470, y: 150,
+        desc: "Event-grain sales fact table holding unified lifecycle statuses, governed MYR measures, and header-to-line mismatch audit flags.",
         cols: [
-          ["hk_sales_event", "varchar(64)", "PK"],
-          ["hk_customer", "varchar(64)", "FK"],
-          ["hk_salesperson", "varchar(64)", "FK"],
-          ["event_date", "date", "FK"],
-          ["event_year_month", "varchar(7)", ""],
-          ["unified_status", "varchar(20)", ""],
-          ["is_in_salesforce", "boolean", ""],
-          ["is_in_odoo", "boolean", ""],
-          ["clean_net_amount", "decimal(14,2)", ""],
-          ["clean_tax_amount", "decimal(14,2)", ""],
-          ["clean_gross_amount", "decimal(14,2)", ""],
-          ["flag_sf_amount_mismatch", "boolean", ""],
-          ["flag_odoo_header_mismatch", "boolean", ""]
+          ["hk_sales_event","varchar(64)","PK"],["hk_customer","varchar(64)","FK"],["hk_salesperson","varchar(64)","FK"],
+          ["event_date","date","FK"],["event_year_month","varchar(7)",""],["unified_status","varchar(20)",""],
+          ["clean_net_amount","decimal(14,2)",""],["clean_tax_amount","decimal(14,2)",""],["clean_gross_amount","decimal(14,2)",""],
+          ["is_in_salesforce","boolean",""],["is_in_odoo","boolean",""],["flag_sf_amount_mismatch","boolean",""],["flag_odoo_header_mismatch","boolean",""]
         ]
       },
-      { id: "mart.fact_sales_line", name: "fact_sales_line", schema: "mart", role: "Fact", x: 930, y: 180,
+      { id: "mart.fact_sales_line", name: "fact_sales_line", schema: "mart", role: "Fact", x: 850, y: 150,
         desc: "Line-item grain fact table supporting product breakdowns and tax-stripped net unit pricing.",
         cols: [
-          ["hk_link_sales_line", "varchar(64)", "PK"],
-          ["hk_sales_event", "varchar(64)", "FK"],
-          ["hk_product", "varchar(64)", "FK"],
-          ["hk_customer", "varchar(64)", "FK"],
-          ["hk_salesperson", "varchar(64)", "FK"],
-          ["event_date", "date", "FK"],
-          ["unified_status", "varchar(20)", ""],
-          ["quantity", "decimal(10,2)", ""],
-          ["unit_price_net", "decimal(12,2)", ""],
-          ["line_net_amount", "decimal(14,2)", ""],
-          ["line_tax_amount", "decimal(14,2)", ""],
-          ["line_gross_amount", "decimal(14,2)", ""],
-          ["tax_rate", "decimal(5,4)", ""]
+          ["hk_link_sales_line","varchar(64)","PK"],["hk_sales_event","varchar(64)","FK"],["hk_product","varchar(64)","FK"],
+          ["hk_customer","varchar(64)","FK"],["hk_salesperson","varchar(64)","FK"],["event_date","date","FK"],
+          ["unified_status","varchar(20)",""],["quantity","decimal(10,2)",""],["unit_price_net","decimal(12,2)",""],
+          ["line_net_amount","decimal(14,2)",""],["line_tax_amount","decimal(14,2)",""],["line_gross_amount","decimal(14,2)",""],["tax_rate","decimal(5,4)",""]
         ]
       },
-      { id: "mart.dim_product", name: "dim_product", schema: "mart", role: "Dimension", x: 1340, y: 90,
+      { id: "mart.dim_product", name: "dim_product", schema: "mart", role: "Dimension", x: 1225, y: 70,
         desc: "Conformed product catalogue harmonising Salesforce product families and Odoo hierarchical categories.",
         cols: [
-          ["hk_product", "varchar(64)", "PK"],
-          ["sku", "varchar(40)", ""],
-          ["product_name", "varchar(120)", ""],
-          ["product_family", "varchar(60)", ""],
-          ["standard_unit_price", "decimal(12,2)", ""],
-          ["source_presence", "varchar(20)", ""]
+          ["hk_product","varchar(64)","PK"],["sku","varchar(40)",""],["product_name","varchar(120)",""],
+          ["product_family","varchar(60)",""],["standard_unit_price","decimal(12,2)",""],["source_presence","varchar(20)",""]
         ]
       },
-      { id: "mart.dim_date", name: "dim_date", schema: "mart", role: "Dimension", x: 1340, y: 450,
+      { id: "mart.dim_date", name: "dim_date", schema: "mart", role: "Dimension", x: 1225, y: 385,
         desc: "Calendar date dimension covering 2025-01-01 to 2026-12-31 for trend and period reporting.",
         cols: [
-          ["date_key", "int", "PK"],
-          ["full_date", "date", ""],
-          ["year", "int", ""],
-          ["quarter", "int", ""],
-          ["month", "int", ""],
-          ["year_month", "varchar(7)", ""],
-          ["month_name", "varchar(15)", ""]
+          ["date_key","int","PK"],["full_date","date",""],["year","int",""],["quarter","int",""],
+          ["month","int",""],["year_month","varchar(7)",""],["month_name","varchar(15)",""]
         ]
       },
 
-      // ================= RAW VAULT (DATA VAULT 2.0) =================
-      // HUBS (Column 2)
-      { id: "raw_vault.hub_customer", name: "hub_customer", schema: "raw_vault", role: "Hub", x: 500, y: 80,
+      // RAW VAULT - HUBS (4)
+      { id: "raw_vault.hub_customer", name: "hub_customer", schema: "raw_vault", role: "Hub", x: 470, y: 70,
         desc: "Hub storing unique customer SHA-256 hash keys and canonical business keys.",
         cols: [["hk_customer","varchar(64)","PK"],["bk_customer","varchar(100)",""],["match_method","varchar(30)",""],["load_date","timestamp",""],["record_source","varchar(20)",""]] },
-      { id: "raw_vault.hub_salesperson", name: "hub_salesperson", schema: "raw_vault", role: "Hub", x: 500, y: 360,
+      { id: "raw_vault.hub_salesperson", name: "hub_salesperson", schema: "raw_vault", role: "Hub", x: 470, y: 335,
         desc: "Hub storing unique salesperson employee code hash keys.",
         cols: [["hk_salesperson","varchar(64)","PK"],["bk_salesperson","varchar(50)",""],["load_date","timestamp",""],["record_source","varchar(20)",""]] },
-      { id: "raw_vault.hub_sales_event", name: "hub_sales_event", schema: "raw_vault", role: "Hub", x: 500, y: 630,
+      { id: "raw_vault.hub_sales_event", name: "hub_sales_event", schema: "raw_vault", role: "Hub", x: 470, y: 590,
         desc: "Hub storing composite sales event hash keys across Salesforce opportunities and Odoo leads/orders.",
         cols: [["hk_sales_event","varchar(64)","PK"],["bk_sales_event","varchar(255)",""],["load_date","timestamp",""],["record_source","varchar(20)",""]] },
-      { id: "raw_vault.hub_product", name: "hub_product", schema: "raw_vault", role: "Hub", x: 500, y: 920,
+      { id: "raw_vault.hub_product", name: "hub_product", schema: "raw_vault", role: "Hub", x: 470, y: 855,
         desc: "Hub storing canonical product SKU hash keys.",
         cols: [["hk_product","varchar(64)","PK"],["bk_product","varchar(50)",""],["load_date","timestamp",""],["record_source","varchar(20)",""]] },
 
-      // LINKS (Column 3)
-      { id: "raw_vault.link_sales_order", name: "link_sales_order", schema: "raw_vault", role: "Link", x: 920, y: 340,
+      // RAW VAULT - LINKS (2)
+      { id: "raw_vault.link_sales_order", name: "link_sales_order", schema: "raw_vault", role: "Link", x: 860, y: 315,
         desc: "Transactional Link joining each sales event to its customer and salesperson.",
         cols: [["hk_link_sales_order","varchar(64)","PK"],["hk_sales_event","varchar(64)","FK"],["hk_customer","varchar(64)","FK"],["hk_salesperson","varchar(64)","FK"],["load_date","timestamp",""],["record_source","varchar(20)",""]] },
-      { id: "raw_vault.link_sales_line", name: "link_sales_line", schema: "raw_vault", role: "Link", x: 920, y: 760,
+      { id: "raw_vault.link_sales_line", name: "link_sales_line", schema: "raw_vault", role: "Link", x: 860, y: 710,
         desc: "Transactional Link associating each sales event with product line items.",
         cols: [["hk_link_sales_line","varchar(64)","PK"],["hk_sales_event","varchar(64)","FK"],["hk_product","varchar(64)","FK"],["line_seq","int",""],["load_date","timestamp",""],["record_source","varchar(20)",""]] },
 
-      // SATELLITES LEFT (Column 1)
-      { id: "raw_vault.sat_customer_sf", name: "sat_customer_sf", schema: "raw_vault", role: "Satellite", x: 80, y: 40,
+      // RAW VAULT - SATELLITES (11)
+      { id: "raw_vault.sat_customer_sf", name: "sat_customer_sf", schema: "raw_vault", role: "Satellite", x: 70, y: 40,
         desc: "Salesforce Account descriptive attributes tracked via SHA-256 hash_diff.",
         cols: [["hk_customer","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["account_id","varchar(30)",""],["account_name","varchar(120)",""],["industry","varchar(60)",""],["billing_country","varchar(50)",""]] },
-      { id: "raw_vault.sat_customer_odoo", name: "sat_customer_odoo", schema: "raw_vault", role: "Satellite", x: 80, y: 310,
+      { id: "raw_vault.sat_customer_odoo", name: "sat_customer_odoo", schema: "raw_vault", role: "Satellite", x: 70, y: 295,
         desc: "Odoo res.partner descriptive attributes preserving both raw and normalized VAT.",
         cols: [["hk_customer","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["partner_id","varchar(30)",""],["partner_name","varchar(120)",""],["vat_raw","varchar(50)",""],["vat_normalized","varchar(50)",""]] },
-      { id: "raw_vault.sat_salesperson_sf", name: "sat_salesperson_sf", schema: "raw_vault", role: "Satellite", x: 80, y: 580,
+      { id: "raw_vault.sat_salesperson_sf", name: "sat_salesperson_sf", schema: "raw_vault", role: "Satellite", x: 70, y: 545,
         desc: "Salesforce User attributes and territory region.",
         cols: [["hk_salesperson","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["user_id","varchar(30)",""],["name","varchar(100)",""],["region","varchar(50)",""]] },
-      { id: "raw_vault.sat_salesperson_odoo", name: "sat_salesperson_odoo", schema: "raw_vault", role: "Satellite", x: 80, y: 830,
+      { id: "raw_vault.sat_salesperson_odoo", name: "sat_salesperson_odoo", schema: "raw_vault", role: "Satellite", x: 70, y: 775,
         desc: "Odoo res.users attributes and CRM sales team.",
         cols: [["hk_salesperson","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["user_id","varchar(30)",""],["name","varchar(100)",""],["sales_team","varchar(50)",""]] },
-      { id: "raw_vault.sat_product_sf", name: "sat_product_sf", schema: "raw_vault", role: "Satellite", x: 80, y: 1080,
+      { id: "raw_vault.sat_product_sf", name: "sat_product_sf", schema: "raw_vault", role: "Satellite", x: 70, y: 1005,
         desc: "Salesforce Product2 descriptive attributes.",
         cols: [["hk_product","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["product_id","varchar(30)",""],["product_name","varchar(120)",""],["family","varchar(60)",""],["unit_price","decimal(12,2)",""]] },
-      { id: "raw_vault.sat_product_odoo", name: "sat_product_odoo", schema: "raw_vault", role: "Satellite", x: 500, y: 1180,
+      { id: "raw_vault.sat_product_odoo", name: "sat_product_odoo", schema: "raw_vault", role: "Satellite", x: 470, y: 1105,
         desc: "Odoo product.template descriptive attributes and category hierarchy.",
         cols: [["hk_product","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["product_tmpl_id","varchar(30)",""],["product_name","varchar(120)",""],["categ_name","varchar(120)",""],["list_price","decimal(12,2)",""]] },
-
-      // SATELLITES RIGHT (Column 4)
-      { id: "raw_vault.sat_sales_sf", name: "sat_sales_sf", schema: "raw_vault", role: "Satellite", x: 1340, y: 60,
+      { id: "raw_vault.sat_sales_sf", name: "sat_sales_sf", schema: "raw_vault", role: "Satellite", x: 1245, y: 50,
         desc: "Salesforce Opportunity stages, amounts, and close dates.",
         cols: [["hk_sales_event","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["opportunity_id","varchar(30)",""],["stage_name","varchar(50)",""],["amount","decimal(14,2)",""],["close_date","date",""]] },
-      { id: "raw_vault.sat_lead_odoo", name: "sat_lead_odoo", schema: "raw_vault", role: "Satellite", x: 1340, y: 330,
+      { id: "raw_vault.sat_lead_odoo", name: "sat_lead_odoo", schema: "raw_vault", role: "Satellite", x: 1245, y: 305,
         desc: "Odoo crm.lead pipeline tracking and expected revenue.",
         cols: [["hk_sales_event","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["lead_id","varchar(30)",""],["stage_name","varchar(50)",""],["active","boolean",""],["expected_revenue","decimal(14,2)",""]] },
-      { id: "raw_vault.sat_order_odoo", name: "sat_order_odoo", schema: "raw_vault", role: "Satellite", x: 1340, y: 600,
+      { id: "raw_vault.sat_order_odoo", name: "sat_order_odoo", schema: "raw_vault", role: "Satellite", x: 1245, y: 560,
         desc: "Odoo sale.order headers, order states, tax flags, and reported totals.",
         cols: [["hk_sales_event","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["order_id","varchar(30)",""],["state","varchar(20)",""],["amount_untaxed","decimal(14,2)",""],["tax_included_flag","boolean",""]] },
-      { id: "raw_vault.sat_line_sf", name: "sat_line_sf", schema: "raw_vault", role: "Satellite", x: 1340, y: 870,
+      { id: "raw_vault.sat_line_sf", name: "sat_line_sf", schema: "raw_vault", role: "Satellite", x: 1245, y: 815,
         desc: "Salesforce OpportunityLineItem quantities and line prices.",
         cols: [["hk_link_sales_line","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["oli_id","varchar(30)",""],["quantity","decimal(10,2)",""],["unit_price","decimal(12,2)",""],["total_price","decimal(14,2)",""]] },
-      { id: "raw_vault.sat_line_odoo", name: "sat_line_odoo", schema: "raw_vault", role: "Satellite", x: 1340, y: 1130,
+      { id: "raw_vault.sat_line_odoo", name: "sat_line_odoo", schema: "raw_vault", role: "Satellite", x: 1245, y: 1065,
         desc: "Odoo sale.order.line quantities, subtotals, taxes, and gross totals.",
         cols: [["hk_link_sales_line","varchar(64)","PK/FK"],["load_date","timestamp","PK"],["hash_diff","varchar(64)",""],["order_line_id","varchar(30)",""],["product_uom_qty","decimal(10,2)",""],["price_subtotal","decimal(14,2)",""],["price_total","decimal(14,2)",""]] }
     ];
 
     const RELATIONS = [
-      // Mart Star Schema Relationships (1 -> *)
-      { from: "mart.dim_customer", to: "mart.fact_sales_event", schema: "mart" },
-      { from: "mart.dim_salesperson", to: "mart.fact_sales_event", schema: "mart" },
-      { from: "mart.dim_date", to: "mart.fact_sales_event", schema: "mart" },
-      { from: "mart.fact_sales_event", to: "mart.fact_sales_line", schema: "mart" },
-      { from: "mart.dim_product", to: "mart.fact_sales_line", schema: "mart" },
-      { from: "mart.dim_customer", to: "mart.fact_sales_line", schema: "mart" },
-      { from: "mart.dim_salesperson", to: "mart.fact_sales_line", schema: "mart" },
-      { from: "mart.dim_date", to: "mart.fact_sales_line", schema: "mart" },
+      // Mart Star Schema (8)
+      { from: "mart.dim_customer", to: "mart.fact_sales_event" },
+      { from: "mart.dim_salesperson", to: "mart.fact_sales_event" },
+      { from: "mart.dim_date", to: "mart.fact_sales_event" },
+      { from: "mart.fact_sales_event", to: "mart.fact_sales_line" },
+      { from: "mart.dim_product", to: "mart.fact_sales_line" },
+      { from: "mart.dim_customer", to: "mart.fact_sales_line" },
+      { from: "mart.dim_salesperson", to: "mart.fact_sales_line" },
+      { from: "mart.dim_date", to: "mart.fact_sales_line" },
 
-      // Raw Vault Relationships (1 -> *)
-      { from: "raw_vault.hub_customer", to: "raw_vault.link_sales_order", schema: "raw_vault" },
-      { from: "raw_vault.hub_salesperson", to: "raw_vault.link_sales_order", schema: "raw_vault" },
-      { from: "raw_vault.hub_sales_event", to: "raw_vault.link_sales_order", schema: "raw_vault" },
-      { from: "raw_vault.hub_sales_event", to: "raw_vault.link_sales_line", schema: "raw_vault" },
-      { from: "raw_vault.hub_product", to: "raw_vault.link_sales_line", schema: "raw_vault" },
-
-      { from: "raw_vault.hub_customer", to: "raw_vault.sat_customer_sf", schema: "raw_vault" },
-      { from: "raw_vault.hub_customer", to: "raw_vault.sat_customer_odoo", schema: "raw_vault" },
-      { from: "raw_vault.hub_salesperson", to: "raw_vault.sat_salesperson_sf", schema: "raw_vault" },
-      { from: "raw_vault.hub_salesperson", to: "raw_vault.sat_salesperson_odoo", schema: "raw_vault" },
-      { from: "raw_vault.hub_product", to: "raw_vault.sat_product_sf", schema: "raw_vault" },
-      { from: "raw_vault.hub_product", to: "raw_vault.sat_product_odoo", schema: "raw_vault" },
-      { from: "raw_vault.hub_sales_event", to: "raw_vault.sat_sales_sf", schema: "raw_vault" },
-      { from: "raw_vault.hub_sales_event", to: "raw_vault.sat_lead_odoo", schema: "raw_vault" },
-      { from: "raw_vault.hub_sales_event", to: "raw_vault.sat_order_odoo", schema: "raw_vault" },
-      { from: "raw_vault.link_sales_line", to: "raw_vault.sat_line_sf", schema: "raw_vault" },
-      { from: "raw_vault.link_sales_line", to: "raw_vault.sat_line_odoo", schema: "raw_vault" }
+      // Raw Vault (16)
+      { from: "raw_vault.hub_customer", to: "raw_vault.link_sales_order" },
+      { from: "raw_vault.hub_salesperson", to: "raw_vault.link_sales_order" },
+      { from: "raw_vault.hub_sales_event", to: "raw_vault.link_sales_order" },
+      { from: "raw_vault.hub_sales_event", to: "raw_vault.link_sales_line" },
+      { from: "raw_vault.hub_product", to: "raw_vault.link_sales_line" },
+      { from: "raw_vault.hub_customer", to: "raw_vault.sat_customer_sf" },
+      { from: "raw_vault.hub_customer", to: "raw_vault.sat_customer_odoo" },
+      { from: "raw_vault.hub_salesperson", to: "raw_vault.sat_salesperson_sf" },
+      { from: "raw_vault.hub_salesperson", to: "raw_vault.sat_salesperson_odoo" },
+      { from: "raw_vault.hub_product", to: "raw_vault.sat_product_sf" },
+      { from: "raw_vault.hub_product", to: "raw_vault.sat_product_odoo" },
+      { from: "raw_vault.hub_sales_event", to: "raw_vault.sat_sales_sf" },
+      { from: "raw_vault.hub_sales_event", to: "raw_vault.sat_lead_odoo" },
+      { from: "raw_vault.hub_sales_event", to: "raw_vault.sat_order_odoo" },
+      { from: "raw_vault.link_sales_line", to: "raw_vault.sat_line_sf" },
+      { from: "raw_vault.link_sales_line", to: "raw_vault.sat_line_odoo" }
     ];
 
     let currentSchema = "mart";
+    let selectedIds = new Set(TABLES.filter(t => t.schema === "mart").map(t => t.id));
     let searchTerm = "";
     let hoveredTable = null;
     let expandedCards = new Set();
-    let pan = { x: 40, y: 30 };
-    let scale = 0.95;
+    let pan = { x: 25, y: 20 };
+    let scale = 0.88;
 
     const viewport = document.getElementById("viewport");
     const world = document.getElementById("world");
@@ -404,63 +606,130 @@
       zoomLabel.textContent = `${Math.round(scale * 100)}%`;
     }
 
-    function getVisibleTables() {
+    function getFilteredTables() {
       return TABLES.filter(t => {
-        const schemaMatch = currentSchema === "all" || t.schema === currentSchema;
-        if (!schemaMatch) return false;
+        if (!selectedIds.has(t.id)) return false;
         if (!searchTerm) return true;
         const q = searchTerm.toLowerCase();
         return t.name.toLowerCase().includes(q) || t.cols.some(c => c[0].toLowerCase().includes(q));
       });
     }
 
+    function renderPicker() {
+      const list = document.getElementById("pickerList");
+      const pool = TABLES.filter(t => currentSchema === "all" || t.schema === currentSchema);
+      list.innerHTML = pool.map(t => `
+        <label class="picker-item">
+          <input type="checkbox" ${selectedIds.has(t.id) ? "checked" : ""} onchange="toggleTable('${t.id}')" />
+          ${t.name}
+          <span>${t.role}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleTable(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      render();
+    }
+
+    function setActivePresetBtn(key) {
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.preset === key);
+      });
+    }
+
+    function applyPreset(preset, btn) {
+      if (btn) setActivePresetBtn(preset);
+      if (preset === "mart") {
+        currentSchema = "mart";
+        document.getElementById("schemaSelect").value = "mart";
+        selectedIds = new Set(TABLES.filter(t => t.schema === "mart").map(t => t.id));
+        pan = { x: 25, y: 20 }; scale = 0.88;
+      } else if (preset === "vault") {
+        currentSchema = "raw_vault";
+        document.getElementById("schemaSelect").value = "raw_vault";
+        selectedIds = new Set(TABLES.filter(t => t.schema === "raw_vault").map(t => t.id));
+        pan = { x: 25, y: 20 }; scale = 0.65;
+      } else if (preset === "customer") {
+        currentSchema = "all";
+        document.getElementById("schemaSelect").value = "all";
+        selectedIds = new Set([
+          "raw_vault.sat_customer_sf", "raw_vault.sat_customer_odoo",
+          "raw_vault.hub_customer", "raw_vault.link_sales_order", "mart.dim_customer"
+        ]);
+        pan = { x: 35, y: 30 }; scale = 0.86;
+      } else if (preset === "event") {
+        currentSchema = "all";
+        document.getElementById("schemaSelect").value = "all";
+        selectedIds = new Set([
+          "raw_vault.hub_sales_event", "raw_vault.sat_sales_sf",
+          "raw_vault.sat_lead_odoo", "raw_vault.sat_order_odoo", "mart.fact_sales_event"
+        ]);
+        pan = { x: 35, y: 30 }; scale = 0.84;
+      }
+      updateTransform();
+      renderPicker();
+      render();
+    }
+
     function render() {
-      document.querySelectorAll(".table-card").forEach(el => el.remove());
-      const visible = getVisibleTables();
-      document.getElementById("countBadge").textContent = `Tables ${visible.length}`;
+      document.querySelectorAll(".t-card, .zone-banner").forEach(el => el.remove());
+      const visible = getFilteredTables();
+      document.getElementById("pickerBtn").textContent = `Tables ${visible.length} ⌄`;
+
+      if (currentSchema === "all") {
+        const z1 = document.createElement("div");
+        z1.className = "zone-banner";
+        z1.style.left = "90px";
+        z1.textContent = "Zone 1 · Information Mart (Dimensional Star Schema)";
+        const z2 = document.createElement("div");
+        z2.className = "zone-banner";
+        z2.style.left = "1590px";
+        z2.textContent = "Zone 2 · Raw Vault (Data Vault 2.0 Integration Layer)";
+        world.appendChild(z1);
+        world.appendChild(z2);
+      }
 
       visible.forEach(t => {
         const card = document.createElement("div");
-        card.className = "table-card";
+        card.className = "t-card";
         card.dataset.id = t.id;
-        // Offset raw_vault slightly when viewing 'all' so schemas don't overlap
-        const posX = (currentSchema === "all" && t.schema === "raw_vault") ? t.x + 1650 : t.x;
+        const posX = (currentSchema === "all" && t.schema === "raw_vault") ? t.x + 1520 : t.x;
         card.style.left = `${posX}px`;
         card.style.top = `${t.y}px`;
 
         const isExpanded = expandedCards.has(t.id);
-        const shownCols = isExpanded ? t.cols : t.cols.slice(0, 7);
+        const shownCols = isExpanded ? t.cols : t.cols.slice(0, 6);
         const hiddenCount = t.cols.length - shownCols.length;
+        const icoClass = `ico-${t.role.toLowerCase()}`;
 
         card.innerHTML = `
-          <div class="card-head">
-            <div class="tbl-badge ${t.schema === 'mart' ? 'mart' : ''}">⊞</div>
+          <div class="t-head">
+            <div class="t-ico ${icoClass}">${ROLE_ICONS[t.role] || "⊞"}</div>
             <div>
-              <div class="tbl-title">${t.name}</div>
-              <div class="tbl-schema">${t.schema} · ${t.role}</div>
+              <div class="t-name">${t.name}</div>
+              <div class="t-sub">${t.schema} · ${t.role}</div>
             </div>
           </div>
-          <ul class="col-list">
-            ${shownCols.map(([cname, ctype, ckey]) => `
-              <li class="col-row">
-                <div class="col-left">
-                  ${ckey ? `<span class="key-pill ${ckey.includes('PK') ? 'key-pk' : 'key-fk'}">${ckey}</span>` : ''}
-                  <span class="col-name" title="${cname}">${cname}</span>
+          <ul class="t-cols">
+            ${shownCols.map(([cn, ct, ck]) => `
+              <li class="t-col">
+                <div class="t-col-l">
+                  ${ck ? `<span class="k-badge ${ck.includes('PK') ? 'k-pk' : 'k-fk'}">${ck}</span>` : ''}
+                  <span class="c-txt" title="${cn}">${cn}</span>
                 </div>
-                <span class="col-type">${ctype}</span>
+                <span class="c-type">${ct}</span>
               </li>
             `).join("")}
           </ul>
-          ${t.cols.length > 7 ? `<div class="more-toggle">${isExpanded ? 'Show fewer columns' : `+ ${hiddenCount} more columns`}</div>` : ''}
+          ${t.cols.length > 6 ? `<div class="t-more">${isExpanded ? 'Show fewer columns' : `+ ${hiddenCount} more columns`}</div>` : ''}
         `;
 
-        // Hover highlight
         card.addEventListener("mouseenter", () => { hoveredTable = t.id; updateHighlights(); });
         card.addEventListener("mouseleave", () => { hoveredTable = null; updateHighlights(); });
-
-        // Click to open drawer
         card.addEventListener("click", (e) => {
-          if (e.target.classList.contains("more-toggle")) {
+          if (e.target.classList.contains("t-more")) {
             if (expandedCards.has(t.id)) expandedCards.delete(t.id);
             else expandedCards.add(t.id);
             render();
@@ -469,22 +738,17 @@
           openTableDrawer(t);
         });
 
-        // Drag card
-        const head = card.querySelector(".card-head");
+        const head = card.querySelector(".t-head");
         head.addEventListener("mousedown", (e) => {
           e.stopPropagation();
-          const startX = e.clientX;
-          const startY = e.clientY;
-          const origX = parseFloat(card.style.left);
-          const origY = parseFloat(card.style.top);
+          const sx = e.clientX, sy = e.clientY;
+          const ox = parseFloat(card.style.left), oy = parseFloat(card.style.top);
           function onMove(ev) {
-            const dx = (ev.clientX - startX) / scale;
-            const dy = (ev.clientY - startY) / scale;
-            const nx = Math.round(origX + dx);
-            const ny = Math.round(origY + dy);
+            const nx = Math.round(ox + (ev.clientX - sx) / scale);
+            const ny = Math.round(oy + (ev.clientY - sy) / scale);
             card.style.left = `${nx}px`;
             card.style.top = `${ny}px`;
-            t.x = (currentSchema === "all" && t.schema === "raw_vault") ? nx - 1650 : nx;
+            t.x = (currentSchema === "all" && t.schema === "raw_vault") ? nx - 1520 : nx;
             t.y = ny;
             drawEdges();
           }
@@ -505,44 +769,36 @@
 
     function drawEdges() {
       svg.querySelectorAll(".edge-group").forEach(el => el.remove());
-      const cardEls = {};
-      document.querySelectorAll(".table-card").forEach(el => {
-        cardEls[el.dataset.id] = {
-          x: parseFloat(el.style.left),
-          y: parseFloat(el.style.top),
-          w: el.offsetWidth,
-          h: el.offsetHeight
-        };
+      const boxes = {};
+      document.querySelectorAll(".t-card").forEach(el => {
+        boxes[el.dataset.id] = { x: parseFloat(el.style.left), y: parseFloat(el.style.top), w: el.offsetWidth, h: el.offsetHeight };
       });
 
       RELATIONS.forEach((rel, idx) => {
-        const a = cardEls[rel.from];
-        const b = cardEls[rel.to];
+        const a = boxes[rel.from], b = boxes[rel.to];
         if (!a || !b) return;
 
-        // Connect right side of left card to left side of right card (or vice versa)
         let x1, y1, x2, y2, dir;
         if (a.x + a.w < b.x) {
-          x1 = a.x + a.w; y1 = a.y + Math.min(65, a.h * 0.35);
-          x2 = b.x;       y2 = b.y + Math.min(65, b.h * 0.35);
+          x1 = a.x + a.w; y1 = a.y + Math.min(58, a.h * 0.35);
+          x2 = b.x;       y2 = b.y + Math.min(58, b.h * 0.35);
           dir = 1;
         } else if (b.x + b.w < a.x) {
-          x1 = a.x;       y1 = a.y + Math.min(65, a.h * 0.35);
-          x2 = b.x + b.w; y2 = b.y + Math.min(65, b.h * 0.35);
+          x1 = a.x;       y1 = a.y + Math.min(58, a.h * 0.35);
+          x2 = b.x + b.w; y2 = b.y + Math.min(58, b.h * 0.35);
           dir = -1;
         } else {
-          x1 = a.x + a.w; y1 = a.y + 45;
-          x2 = b.x + b.w; y2 = b.y + 45;
+          x1 = a.x + a.w; y1 = a.y + 42;
+          x2 = b.x + b.w; y2 = b.y + 42;
           dir = 1;
         }
 
-        const offset = ((idx % 5) - 2) * 14;
+        const offset = ((idx % 5) - 2) * 12;
         const midX = (a.x + a.w < b.x || b.x + b.w < a.x)
           ? (x1 + x2) / 2 + offset
-          : Math.max(x1, x2) + 45 + Math.abs(offset);
+          : Math.max(x1, x2) + 42 + Math.abs(offset);
 
         const d = `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`;
-
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
         g.setAttribute("class", "edge-group");
         g.dataset.from = rel.from;
@@ -556,146 +812,168 @@
         const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
         t1.setAttribute("x", x1 + (dir === 1 ? 8 : -14));
         t1.setAttribute("y", y1 - 6);
-        t1.setAttribute("class", "card-label");
+        t1.setAttribute("class", "card-sym");
         t1.textContent = "1";
 
         const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        t2.setAttribute("x", x2 + (dir === 1 ? -16 : 8));
+        t2.setAttribute("x", x2 + (dir === 1 ? -15 : 8));
         t2.setAttribute("y", y2 - 6);
-        t2.setAttribute("class", "card-label");
+        t2.setAttribute("class", "card-sym");
         t2.textContent = "*";
 
-        g.appendChild(path);
-        g.appendChild(t1);
-        g.appendChild(t2);
+        g.appendChild(path); g.appendChild(t1); g.appendChild(t2);
         svg.appendChild(g);
       });
     }
 
     function updateHighlights() {
-      const connected = new Set();
+      const linked = new Set();
       if (hoveredTable) {
-        connected.add(hoveredTable);
+        linked.add(hoveredTable);
         RELATIONS.forEach(r => {
-          if (r.from === hoveredTable) connected.add(r.to);
-          if (r.to === hoveredTable) connected.add(r.from);
+          if (r.from === hoveredTable) linked.add(r.to);
+          if (r.to === hoveredTable) linked.add(r.from);
         });
       }
 
-      document.querySelectorAll(".table-card").forEach(card => {
-        card.classList.remove("active", "dimmed");
+      document.querySelectorAll(".t-card").forEach(c => {
+        c.classList.remove("active", "dimmed");
         if (!hoveredTable) return;
-        if (connected.has(card.dataset.id)) card.classList.add("active");
-        else card.classList.add("dimmed");
+        if (linked.has(c.dataset.id)) c.classList.add("active");
+        else c.classList.add("dimmed");
       });
 
       document.querySelectorAll(".edge-group").forEach(g => {
-        const path = g.querySelector(".edge-path");
-        const labels = g.querySelectorAll(".card-label");
-        path.classList.remove("active", "dimmed");
-        labels.forEach(l => l.classList.remove("active"));
-        path.setAttribute("marker-end", "url(#arrow)");
-
+        const p = g.querySelector(".edge-path");
+        const syms = g.querySelectorAll(".card-sym");
+        p.classList.remove("active", "dimmed");
+        syms.forEach(s => s.classList.remove("active"));
+        p.setAttribute("marker-end", "url(#arrow)");
         if (!hoveredTable) return;
         if (g.dataset.from === hoveredTable || g.dataset.to === hoveredTable) {
-          path.classList.add("active");
-          path.setAttribute("marker-end", "url(#arrow-active)");
-          labels.forEach(l => l.classList.add("active"));
+          p.classList.add("active");
+          p.setAttribute("marker-end", "url(#arrow-active)");
+          syms.forEach(s => s.classList.add("active"));
         } else {
-          path.classList.add("dimmed");
+          p.classList.add("dimmed");
         }
       });
     }
 
     function openTableDrawer(t) {
-      const links = RELATIONS.filter(r => r.from === t.id || r.to === t.id)
+      const rels = RELATIONS.filter(r => r.from === t.id || r.to === t.id)
         .map(r => r.from === t.id ? `${r.to} (1 → *)` : `${r.from} (* → 1)`);
       document.getElementById("drawerBody").innerHTML = `
-        <span class="tag">${t.schema}</span><span class="tag">${t.role}</span>
-        <h2 style="margin-top:8px;">${t.name}</h2>
+        <span class="d-tag">${t.schema}</span><span class="d-tag">${t.role}</span>
+        <h2>${t.name}</h2>
         <p>${t.desc}</p>
-        <h3>Relationships (${links.length})</h3>
-        <ul>${links.map(l => `<li><code>${l}</code></li>`).join("")}</ul>
+        <h3>Relationships (${rels.length})</h3>
+        <ul>${rels.map(r => `<li><code>${r}</code></li>`).join("")}</ul>
         <h3>Columns (${t.cols.length})</h3>
-        <ul>${t.cols.map(([c, dt, k]) => `<li><b>${c}</b> <span style="color:#64748b;">(${dt})</span> ${k ? `<strong style="color:#d97706;">[${k}]</strong>` : ''}</li>`).join("")}</ul>
+        <ul>${t.cols.map(([c, dt, k]) => `<li><strong>${c}</strong> <span style="color:var(--muted);">(${dt})</span> ${k ? `<strong style="color:var(--amber);">[${k}]</strong>` : ''}</li>`).join("")}</ul>
       `;
       document.getElementById("drawer").classList.add("open");
     }
 
-    function openAboutDrawer() {
+    function openGuideDrawer() {
       document.getElementById("drawerBody").innerHTML = `
-        <span class="tag">ARCHITECTURE</span><span class="tag">MICROSOFT FABRIC</span>
-        <h2 style="margin-top:8px;">Source-Independent Sales DW</h2>
-        <p>Integrates structurally asymmetric <b>Salesforce</b> and <b>Odoo</b> exports into a unified warehouse supporting conversational GenBI analytics.</p>
-        <h3>Schemas</h3>
+        <span class="d-tag">ARCHITECTURE</span><span class="d-tag">THESIS BLUEPRINT</span>
+        <h2>Source-Independent Sales Analytics</h2>
+        <p>Integrates structurally asymmetric <strong>Salesforce</strong> and <strong>Odoo</strong> CRM exports in Microsoft Fabric using a two-tier warehouse design.</p>
+        <h3>1. Raw Vault (17 Tables)</h3>
         <ul>
-          <li><b>mart (6 tables):</b> Conformed Star Schema with 4 Dimensions and 2 Fact tables exposing governed MYR measures.</li>
-          <li><b>raw_vault (17 tables):</b> Insert-only Data Vault 2.0 model with 4 Hubs, 2 Links, and 11 source Satellites.</li>
+          <li><strong>4 Hubs:</strong> Deduplicated business keys hashed with SHA-256 (<code>hub_customer</code>, <code>hub_product</code>, <code>hub_salesperson</code>, <code>hub_sales_event</code>).</li>
+          <li><strong>2 Links:</strong> Many-to-many transactional associations (<code>link_sales_order</code>, <code>link_sales_line</code>).</li>
+          <li><strong>11 Satellites:</strong> Insert-only source attributes tracked via <code>hash_diff</code> digests.</li>
         </ul>
-        <h3>Controls</h3>
+        <h3>2. Information Mart (6 Tables)</h3>
         <ul>
-          <li><b>Hover</b> any table to trace its <code>1 → *</code> foreign-key relationships.</li>
-          <li><b>Drag</b> any table card header to rearrange the layout.</li>
-          <li><b>Switch Schema</b> in the top bar to toggle between the Star Schema and Data Vault 2.0 layers.</li>
+          <li><strong>Star Schema:</strong> 4 conformed Dimensions + 2 Fact tables exposing governed MYR measures (<code>confirmed_sales_net</code>, <code>open_pipeline_net</code>, <code>win_rate</code>) for GenBI querying.</li>
         </ul>
       `;
       document.getElementById("drawer").classList.add("open");
     }
+
+    // Theme Switcher
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.onclick = () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀ Light" : "🌙 Dark";
+    };
 
     // Pan & Zoom
-    let isPanning = false, startPan = { x: 0, y: 0 };
+    let panning = false, startP = { x: 0, y: 0 };
     viewport.addEventListener("mousedown", (e) => {
-      isPanning = true;
-      viewport.classList.add("panning");
-      startPan = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+      panning = true; viewport.classList.add("panning");
+      startP = { x: e.clientX - pan.x, y: e.clientY - pan.y };
     });
     window.addEventListener("mousemove", (e) => {
-      if (!isPanning) return;
-      pan.x = e.clientX - startPan.x;
-      pan.y = e.clientY - startPan.y;
+      if (!panning) return;
+      pan.x = e.clientX - startP.x; pan.y = e.clientY - startP.y;
       updateTransform();
     });
-    window.addEventListener("mouseup", () => { isPanning = false; viewport.classList.remove("panning"); });
+    window.addEventListener("mouseup", () => { panning = false; viewport.classList.remove("panning"); });
 
     viewport.addEventListener("wheel", (e) => {
       e.preventDefault();
-      const delta = e.deltaY < 0 ? 1.08 : 0.92;
-      const newScale = Math.min(1.8, Math.max(0.35, scale * delta));
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+      const next = Math.min(1.6, Math.max(0.35, scale * factor));
       const rect = viewport.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      pan.x = mx - (mx - pan.x) * (newScale / scale);
-      pan.y = my - (my - pan.y) * (newScale / scale);
-      scale = newScale;
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      pan.x = mx - (mx - pan.x) * (next / scale);
+      pan.y = my - (my - pan.y) * (next / scale);
+      scale = next;
       updateTransform();
     }, { passive: false });
 
-    // Toolbar Listeners
-    document.getElementById("schemaFilter").addEventListener("change", (e) => {
+    // Toolbar Controls
+    document.getElementById("schemaSelect").addEventListener("change", (e) => {
       currentSchema = e.target.value;
-      pan = { x: 40, y: 30 };
-      scale = currentSchema === "mart" ? 0.95 : (currentSchema === "raw_vault" ? 0.72 : 0.52);
+      selectedIds = new Set(TABLES.filter(t => currentSchema === "all" || t.schema === currentSchema).map(t => t.id));
+      pan = { x: 25, y: 20 };
+      scale = currentSchema === "mart" ? 0.88 : (currentSchema === "raw_vault" ? 0.65 : 0.48);
+      setActivePresetBtn(currentSchema === "mart" ? "mart" : (currentSchema === "raw_vault" ? "vault" : ""));
       updateTransform();
+      renderPicker();
       render();
     });
+
+    document.getElementById("pickerBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("pickerPopover").classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".ctl-group")) document.getElementById("pickerPopover").classList.remove("open");
+    });
+    document.getElementById("selectAllBtn").onclick = () => {
+      TABLES.filter(t => currentSchema === "all" || t.schema === currentSchema).forEach(t => selectedIds.add(t.id));
+      renderPicker(); render();
+    };
+    document.getElementById("clearAllBtn").onclick = () => {
+      selectedIds.clear(); renderPicker(); render();
+    };
+
     document.getElementById("searchInput").addEventListener("input", (e) => { searchTerm = e.target.value; render(); });
     window.addEventListener("keydown", (e) => {
       if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
-        e.preventDefault();
-        document.getElementById("searchInput").focus();
+        e.preventDefault(); document.getElementById("searchInput").focus();
       }
     });
-    document.getElementById("zoomInBtn").onclick = () => { scale = Math.min(1.8, scale + 0.1); updateTransform(); };
+
+    document.getElementById("zoomInBtn").onclick = () => { scale = Math.min(1.6, scale + 0.1); updateTransform(); };
     document.getElementById("zoomOutBtn").onclick = () => { scale = Math.max(0.35, scale - 0.1); updateTransform(); };
     document.getElementById("fitBtn").onclick = () => {
-      pan = { x: 40, y: 30 };
-      scale = currentSchema === "mart" ? 0.95 : (currentSchema === "raw_vault" ? 0.72 : 0.52);
+      pan = { x: 25, y: 20 };
+      scale = currentSchema === "mart" ? 0.88 : (currentSchema === "raw_vault" ? 0.65 : 0.48);
       updateTransform();
     };
-    document.getElementById("infoBtn").onclick = openAboutDrawer;
+    document.getElementById("infoBtn").onclick = openGuideDrawer;
     document.getElementById("closeDrawer").onclick = () => document.getElementById("drawer").classList.remove("open");
 
     updateTransform();
+    renderPicker();
     render();
   </script>
 </body>
